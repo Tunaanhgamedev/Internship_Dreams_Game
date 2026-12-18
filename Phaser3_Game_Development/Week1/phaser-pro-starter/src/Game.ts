@@ -1,6 +1,6 @@
 ﻿import Phaser from "phaser";
 import { Pool, emit, tone, best, type Mode } from "./systems";
-import { setupCamera } from "./viewport";
+import { WIDTH, HEIGHT, setupCamera } from "./viewport";
 type Ship = Phaser.Physics.Arcade.Sprite;
 export const upgrades = [
   ["Song pháo", "Thêm một tia mỗi loạt"],
@@ -63,20 +63,32 @@ export class Game extends Phaser.Scene {
       stickY: 0,
     });
     this.physics.resume();
-    this.add
-      .image(600, 338, "sky")
-      .setScale(2)
-      .setScrollFactor(0)
-      .setAlpha(0.42);
-    this.add.tileSprite(0, 0, 4800, 4800, "stars").setOrigin(0);
-    this.player = this.physics.add
-      .sprite(2400, 2400, "atlas", "ship")
-      .setCollideWorldBounds(true);
+    const camera = setupCamera(this);
+    // Tile just beyond the viewport to cover camera shake, even in negative space.
+    const layer = (key: string) =>
+      this.add.tileSprite(0, 0, WIDTH + 32, HEIGHT + 32, key, "__BASE");
+    const sky = layer("sky").setTileScale(2).setAlpha(0.42);
+    const stars = layer("stars");
+    this.player = this.physics.add.sprite(0, 0, "atlas", "ship");
     this.player.setCircle(13, 8, 8);
-    this.physics.world.setBounds(0, 0, 4800, 4800);
-    setupCamera(this)
-      .setBounds(0, 0, 4800, 4800)
-      .startFollow(this.player, true, 0.14, 0.14);
+    camera
+      .startFollow(this.player, true, 0.14, 0.14, 0, 36)
+      .setDeadzone(320, 150);
+    // Use the final camera position for parallax and game time for idle drift.
+    const scrollSpace = () => {
+      const { x, y } = camera.midPoint;
+      const seconds = this.elapsed / 1000;
+      sky
+        .setPosition(x, y)
+        .setTilePosition(x * 0.22 + seconds * 2, y * 0.22 - seconds * 3);
+      stars
+        .setPosition(x, y)
+        .setTilePosition(x * 0.85 + seconds * 16, y * 0.85 - seconds * 32);
+    };
+    camera.on(Phaser.Cameras.Scene2D.Events.FOLLOW_UPDATE, scrollSpace);
+    this.events.once("shutdown", () =>
+      camera.off(Phaser.Cameras.Scene2D.Events.FOLLOW_UPDATE, scrollSpace),
+    );
     this.bugs = new Pool(this, "bug", 520);
     this.shots = new Pool(this, "shot", 180);
     this.boss = this.physics.add
@@ -224,9 +236,17 @@ export class Game extends Phaser.Scene {
       this.nextSpawn =
         t + (t >= 180000 ? 490 : Math.max(220, 780 - t * 0.0035));
       const a = Math.random() * Math.PI * 2;
+      // The ship is no longer centered, so spawn beyond the camera edges.
+      const { midPoint } = this.cameras.main;
+      const dx = Math.cos(a);
+      const dy = Math.sin(a);
+      const distance = Math.min(
+        (WIDTH / 2 + 48) / Math.abs(dx),
+        (HEIGHT / 2 + 48) / Math.abs(dy),
+      );
       const e = this.bugs.take(
-        p.x + Math.cos(a) * 710,
-        p.y + Math.sin(a) * 430,
+        midPoint.x + dx * distance,
+        midPoint.y + dy * distance,
       );
       e?.setScale(1.65).setData("hp", 1 + Math.min(2, Math.floor(t / 75000)));
     }
@@ -234,7 +254,8 @@ export class Game extends Phaser.Scene {
       aim = 0;
     if (t >= 180000) {
       if (!this.boss.active) {
-        this.boss.enableBody(true, p.x + 460, p.y, true, true);
+        const side = p.x > this.cameras.main.midPoint.x ? -1 : 1;
+        this.boss.enableBody(true, p.x + side * 460, p.y, true, true);
         emit("boss", this.bossHp);
         tone(95, 0.8);
       }
