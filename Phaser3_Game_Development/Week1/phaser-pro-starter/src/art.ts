@@ -27,7 +27,7 @@ export function paint(scene: Phaser.Scene) {
       0,
       height,
     );
-    const color = clouds[(Math.floor(x / 512) + i % 2) % clouds.length];
+    const color = clouds[(Math.floor(x / 512) + (i % 2)) % clouds.length];
     const wrapX = x < 90 ? width : x > width - 90 ? -width : 0;
     const wrapY = y < 90 ? height : y > height - 90 ? -height : 0;
     glow(x, y, 90, color);
@@ -166,7 +166,7 @@ function drawPlanet(
 }
 
 function paintAtlas(scene: Phaser.Scene) {
-  const atlas = scene.textures.createCanvas("atlas", 256, 64)!;
+  const atlas = scene.textures.createCanvas("atlas", 512, 64)!;
   const a = atlas.context;
   const palette: Record<string, string> = {
     w: "#f5fcff",
@@ -238,5 +238,110 @@ function paintAtlas(scene: Phaser.Scene) {
   ]);
   sprite("shot", 112, ["twt", "www", "twt", "dtd"]);
   sprite("spark", 124, ["ww", "ww"]);
+  sprite("hazard", 132, [".rrr.", "royor", "rywyr", "royor", ".rrr."]);
+  sprite("dasher", 146, [
+    "o....y....o",
+    ".oo.oyo.oo.",
+    ".poorwroop.",
+    "..poryrop..",
+    "...poyop...",
+    "....oro....",
+    ".....o.....",
+    ".....y.....",
+  ]);
+  sprite("splitter", 172, [
+    "..vv...vv..",
+    ".vwwv.vwwv.",
+    "vvpvvvvvpvv",
+    "vpwnvpvnwpv",
+    ".vpnnnnnpv.",
+    ".vppvvvppv.",
+    "..vv...vv..",
+    "...p...p...",
+  ]);
+  sprite("shooter", 198, [
+    "...bwwwb...",
+    ".bvvnnnvvb.",
+    "bvnnooonnvb",
+    "vnnowwwonnv",
+    "bvnnooonnvb",
+    ".bbnnvnnbb.",
+    "..b.vvv.b..",
+    "....ror....",
+  ]);
+  sprite("tank", 224, [
+    ".bbwwwwwbb.",
+    "bwbbbnbbbwb",
+    "bnnyyyyynnb",
+    "bnnrorornnb",
+    "bppnnnnnppb",
+    "bbbooooobbb",
+    ".bbnnnnnbb.",
+    ".oo.....oo.",
+  ]);
+  sprite("shard", 250, [
+    ".....v.....",
+    "....vwv....",
+    "...vwpwv...",
+    "..vpnynpv..",
+    "...vpnpv...",
+    "....pvp....",
+    ".....p.....",
+    "...........",
+  ]);
+  sprite("crusher", 276, [
+    "..bb..ooo..bb..",
+    ".bwwbooyoobwwb.",
+    "bwbbbnnbnnbbbwb",
+    "bbboobbbbboobbb",
+    "bnonnnrrrnnnonb",
+    "bboonrowornoobb",
+    "bbbonnrrrnnobbb",
+    ".bbboonnnoobbb.",
+    ".obbbooyoobbbo.",
+    "..ob..oyo..bo..",
+    "...o...y...o...",
+  ]);
+  sprite("reaper", 314, [
+    "t......w......t",
+    "wt....twt....tw",
+    "dwt..tdwdt..twd",
+    ".dwttdvvvdttwd.",
+    ".tdwdvnnnvdwdt.",
+    "..tdvnwtwnvdt..",
+    ".ddtbnntnnbtdd.",
+    ".d..tbdndbt..d.",
+    "t....dtwtd....t",
+    "......dtd......",
+    ".......t.......",
+  ]);
+  sprite("titan", 352, [
+    ".o...rr.rr...o.",
+    ".ro.rrryrrr.or.",
+    ".proopprppoorp.",
+    "rprrprrrrrprrpr",
+    "rrrnnonnnonnrrr",
+    "rppnnyoyoynnppr",
+    "prrpnnrrrnnprrp",
+    ".prrronynorrrp.",
+    "..pprprrrprpp..",
+    "..r..pryrp..r..",
+    "......oro......",
+  ]);
+  sprite("emperor", 390, [
+    "v.......y.......v",
+    "pv..v..oyo..v..vp",
+    ".vv.pvoyyyovp.vv.",
+    ".vpvvppvvvppvvpv.",
+    "v.pvnvvnnnvvnvp.v",
+    "vvvnnpvwwwvpnnvvv",
+    ".pvnnvwynywvnnvp.",
+    "..pvnpvwwwvpnvp..",
+    ".vppvvpnnnpvvppv.",
+    "vp..pvvoyovvp..pv",
+    "v....p.vyv.p....v",
+    ".......pvp.......",
+    "........v........",
+  ]);
   atlas.refresh();
 }
