@@ -4,22 +4,40 @@ import Phaser from "phaser";
 export function paint(scene: Phaser.Scene) {
   let seed = 312;
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const sky = scene.textures.createCanvas("sky", 600, 338)!;
+  // One seamless 3 x 3 panorama: only repeat after three different sectors.
+  const width = 2048;
+  const height = 1024;
+  const sky = scene.textures.createCanvas("sky", width, height)!;
   const c = sky.context;
   c.fillStyle = "#060b22";
-  c.fillRect(0, 0, 600, 338);
-  for (let i = 0; i < 90; i++) {
-    const x = rand() * 650,
-      y = 310 - x * 0.42 + rand() * 105 - 52;
-    const g = c.createRadialGradient(x, y, 0, x, y, 90);
-    g.addColorStop(0, i % 2 ? "#503ba022" : "#1465aa26");
-    g.addColorStop(1, "#12135700");
+  c.fillRect(0, 0, width, height);
+  function glow(x: number, y: number, radius: number, color: string) {
+    const g = c.createRadialGradient(x, y, 0, x, y, radius);
+    g.addColorStop(0, color);
+    g.addColorStop(1, "transparent");
     c.fillStyle = g;
-    c.fillRect(x - 90, y - 90, 180, 180);
+    c.fillRect(x - radius, y - radius, radius * 2, radius * 2);
   }
-  for (let i = 0; i < 1100; i++) {
-    const x = (rand() * 600) | 0,
-      y = (rand() * 338) | 0;
+  // Wrap clouds at both edges so the bands cross sector boundaries naturally.
+  const clouds = ["#446bd027", "#ba477e24", "#288f9a25", "#694cc32a"];
+  for (let i = 0; i < 520; i++) {
+    const x = rand() * width;
+    const y = Phaser.Math.Wrap(
+      310 - x * 0.5 + (i % 2) * 512 + rand() * 150 - 75,
+      0,
+      height,
+    );
+    const color = clouds[(Math.floor(x / 512) + i % 2) % clouds.length];
+    const wrapX = x < 90 ? width : x > width - 90 ? -width : 0;
+    const wrapY = y < 90 ? height : y > height - 90 ? -height : 0;
+    glow(x, y, 90, color);
+    if (wrapX) glow(x + wrapX, y, 90, color);
+    if (wrapY) glow(x, y + wrapY, 90, color);
+    if (wrapX && wrapY) glow(x + wrapX, y + wrapY, 90, color);
+  }
+  for (let i = 0; i < 11000; i++) {
+    const x = (rand() * width) | 0,
+      y = (rand() * height) | 0;
     c.fillStyle = ["#354465", "#55729e", "#a5dff9", "#7463af"][i % 4];
     c.fillRect(x, y, 1, 1);
     if (i % 38 === 0) {
@@ -28,9 +46,83 @@ export function paint(scene: Phaser.Scene) {
       c.fillRect(x, y - 2, 1, 5);
     }
   }
+  function planet(
+    x: number,
+    y: number,
+    radius: number,
+    hue: number,
+    tilt: number,
+    ringed = false,
+  ) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(tilt);
+    c.scale(radius / 94, radius / 94);
+    drawPlanet(c, rand, ringed, hue);
+    c.restore();
+  }
+  // Top row: home planet, binary system, asteroid belt.
+  planet(461, 151, 94, 0, -0.34, true);
+  planet(920, 212, 74, 195, 0.3);
+  planet(1030, 144, 27, 155, -0.6);
+  for (let i = 0; i < 82; i++) {
+    const x = 1430 + rand() * 540;
+    const y = 260 - (x - 1430) * 0.33 + rand() * 90 - 45;
+    const r = 2 + rand() ** 4 * 13;
+    c.fillStyle = "#636184";
+    c.beginPath();
+    c.arc(x, y, r, 0, Math.PI * 2);
+    c.fill();
+    c.fillStyle = "#242442";
+    c.beginPath();
+    c.arc(x + r * 0.25, y + r * 0.25, r * 0.88, 0, Math.PI * 2);
+    c.fill();
+  }
+  // Middle row: ice moons, accretion disk, violet gas giant.
+  planet(172, 464, 47, 32, -0.9);
+  planet(314, 536, 23, 45, 0.15);
+  planet(379, 580, 12, 12, 0);
+  glow(1100, 510, 165, "#ff8652");
   c.save();
-  c.translate(461, 151);
-  c.rotate(-0.34);
+  c.translate(1100, 510);
+  c.rotate(-0.25);
+  c.fillStyle = "#010319";
+  c.beginPath();
+  c.arc(0, 0, 55, 0, Math.PI * 2);
+  c.fill();
+  c.strokeStyle = "#ffe5b4";
+  c.lineWidth = 3;
+  c.stroke();
+  for (let i = 0; i < 25; i++) {
+    c.beginPath();
+    c.ellipse(0, 0, 75 + i * 4, 12 + i, 0, 0, Math.PI * 2);
+    c.strokeStyle = i % 3 ? "#ff955b77" : "#ffdfadbb";
+    c.lineWidth = 1 + rand() * 2;
+    c.stroke();
+  }
+  c.restore();
+  planet(1760, 525, 106, 87, 0.6, true);
+  // Bottom row: red dwarf, jade planet, distant paired moons.
+  glow(320, 847, 158, "#ff5533");
+  glow(320, 847, 86, "#ffb348");
+  c.fillStyle = "#fff1bd";
+  c.beginPath();
+  c.arc(320, 847, 34, 0, Math.PI * 2);
+  c.fill();
+  planet(855, 883, 108, -48, -0.55);
+  planet(1590, 812, 48, 138, -0.64, true);
+  planet(1800, 910, 36, 215, 0.5);
+  sky.refresh();
+  sky.add("menu", 0, 0, 0, 600, 338);
+  paintAtlas(scene);
+}
+
+function drawPlanet(
+  c: CanvasRenderingContext2D,
+  rand: () => number,
+  ringed: boolean,
+  hue: number,
+) {
   function rings(start: number) {
     for (const [r, w, color] of [
       [151, 1, "#53bbca"],
@@ -46,17 +138,10 @@ export function paint(scene: Phaser.Scene) {
       c.stroke();
     }
   }
-  rings(Math.PI);
-  const colors = [
-    "#101838",
-    "#162653",
-    "#1c4174",
-    "#226398",
-    "#258ba9",
-    "#38babc",
-    "#76edd8",
-    "#caffee",
-  ];
+  if (ringed) rings(Math.PI);
+  const colors = [14, 21, 28, 36, 41, 48, 70, 90].map(
+    (light, i) => `hsl(${226 + hue - i * 9}, ${55 + i * 4}%, ${light}%)`,
+  );
   for (let y = -94; y <= 94; y++) {
     const edge = Math.sqrt(94 ** 2 - y * y);
     const stripe =
@@ -77,9 +162,10 @@ export function paint(scene: Phaser.Scene) {
       c.fillRect(x, y, 1.5, 1.5);
     }
   }
-  rings(0);
-  c.restore();
-  sky.refresh();
+  if (ringed) rings(0);
+}
+
+function paintAtlas(scene: Phaser.Scene) {
   const atlas = scene.textures.createCanvas("atlas", 256, 64)!;
   const a = atlas.context;
   const palette: Record<string, string> = {

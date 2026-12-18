@@ -62,7 +62,7 @@ export class Menu extends Phaser.Scene {
   }
   create() {
     setupCamera(this);
-    this.add.image(600, 338, "sky").setScale(2);
+    this.add.image(600, 338, "sky", "menu").setScale(2);
     const shade = this.add.graphics();
     for (let i = 0; i < 76; i++)
       shade
