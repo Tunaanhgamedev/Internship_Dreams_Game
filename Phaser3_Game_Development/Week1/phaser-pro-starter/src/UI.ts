@@ -1,5 +1,6 @@
 ﻿import Phaser from "phaser";
 import { Game, upgrades } from "./Game";
+import { setupCamera } from "./viewport";
 import { best, tone, muted, toggle, listen, type Mode } from "./systems";
 const mint = "#58ffe0",
   white = "#f4f8ff",
@@ -17,6 +18,7 @@ function label(
       fontFamily: "Arial",
       fontSize: size + "px",
       fontStyle: "bold",
+      resolution: 2,
       color,
     })
     .setOrigin(0, 0.5);
@@ -59,6 +61,7 @@ export class Menu extends Phaser.Scene {
     super("Menu");
   }
   create() {
+    setupCamera(this);
     this.add.image(600, 338, "sky").setScale(2);
     const shade = this.add.graphics();
     for (let i = 0; i < 76; i++)
@@ -114,6 +117,7 @@ export class UI extends Phaser.Scene {
     super("UI");
   }
   create() {
+    const camera = setupCamera(this);
     const g = this.scene.get("Game") as Game;
     this.add.rectangle(600, 44, 1200, 88, 0x05091f, 0.86);
     const hp = label(this, 32, 31, "♥  5", 26, "#ff7889");
@@ -162,15 +166,17 @@ export class UI extends Phaser.Scene {
       knob.setVisible(false);
     };
     this.input.on("pointerdown", (p: Phaser.Input.Pointer) => {
-      if (g.mode !== "play" || p.y < 90) return;
+      const { x, y } = camera.getWorldPoint(p.x, p.y);
+      if (g.mode !== "play" || y < 90) return;
       pointer = p.id;
-      base.setPosition(p.x, p.y).setVisible(true);
-      knob.setPosition(p.x, p.y).setVisible(true);
+      base.setPosition(x, y).setVisible(true);
+      knob.setPosition(x, y).setVisible(true);
     });
     this.input.on("pointermove", (p: Phaser.Input.Pointer) => {
       if (p.id !== pointer || !p.isDown) return;
-      const dx = p.x - base.x,
-        dy = p.y - base.y,
+      const { x, y } = camera.getWorldPoint(p.x, p.y);
+      const dx = x - base.x,
+        dy = y - base.y,
         d = Math.max(55, Math.hypot(dx, dy));
       g.stickX = dx / d;
       g.stickY = dy / d;

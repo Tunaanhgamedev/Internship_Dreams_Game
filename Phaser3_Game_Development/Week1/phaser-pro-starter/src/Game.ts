@@ -1,5 +1,6 @@
 ﻿import Phaser from "phaser";
 import { Pool, emit, tone, best, type Mode } from "./systems";
+import { setupCamera } from "./viewport";
 type Ship = Phaser.Physics.Arcade.Sprite;
 export const upgrades = [
   ["Song pháo", "Thêm một tia mỗi loạt"],
@@ -73,7 +74,7 @@ export class Game extends Phaser.Scene {
       .setCollideWorldBounds(true);
     this.player.setCircle(13, 8, 8);
     this.physics.world.setBounds(0, 0, 4800, 4800);
-    this.cameras.main
+    setupCamera(this)
       .setBounds(0, 0, 4800, 4800)
       .startFollow(this.player, true, 0.14, 0.14);
     this.bugs = new Pool(this, "bug", 520);
