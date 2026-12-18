@@ -3,11 +3,11 @@ import { Pool, emit, tone, best, type Mode } from "./systems";
 import { WIDTH, HEIGHT, setupCamera } from "./viewport";
 type Ship = Phaser.Physics.Arcade.Sprite;
 export const upgrades = [
-  ["Song pháo", "Thêm một tia mỗi loạt"],
-  ["Siêu tốc", "Bắn nhanh hơn 20%"],
-  ["Xuyên giáp", "Tăng 1 sát thương"],
-  ["Lõi năng lượng", "Thêm 1 máu tối đa và hồi đầy"],
-  ["Động cơ", "Tăng tốc bay 15%"],
+  ["Twin Cannons", "+1 shot per volley"],
+  ["Rapid Fire", "+20% fire rate"],
+  ["Armor Piercing", "+1 damage per hit"],
+  ["Power Core", "+1 max HP and full heal"],
+  ["Thrusters", "+15% flight speed"],
 ];
 export class Game extends Phaser.Scene {
   constructor() {

@@ -1,4 +1,4 @@
-﻿import Phaser from "phaser";
+import Phaser from "phaser";
 import { Game, upgrades } from "./Game";
 import { setupCamera } from "./viewport";
 import { best, tone, muted, toggle, listen, type Mode } from "./systems";
@@ -46,7 +46,7 @@ function button(
   ]);
 }
 function sound(s: Phaser.Scene, x: number) {
-  const msg = () => (muted ? "ÂM THANH: TẮT" : "ÂM THANH: BẬT");
+  const msg = () => (muted ? "SOUND: OFF" : "SOUND: ON");
   const btn = label(s, x, 46, msg(), 16, mint)
     .setOrigin(1, 0.5)
     .setPadding(12)
@@ -81,9 +81,9 @@ export class Menu extends Phaser.Scene {
       ease: "Sine.inOut",
     });
     this.add.image(83, 46, "atlas", "ship").setScale(0.8);
-    label(this, 116, 46, "KỶ LỤC   " + String(best()).padStart(6, "0"), 17);
+    label(this, 116, 46, "BEST   " + String(best()).padStart(6, "0"), 17);
     sound(this, 1150);
-    label(this, 78, 151, "S I N H   TỒ N    /    V Ũ   T R Ụ", 17, mint);
+    label(this, 78, 151, "S P A C E    /    S U R V I V A L", 17, mint);
     for (const [word, y, size, color] of [
       ["ASTRO", 230, 118, white],
       ["SURVIVORS", 329, 91, mint],
@@ -93,20 +93,20 @@ export class Menu extends Phaser.Scene {
         .setShadow(0, 7, "#263878", 0, true, true)
         .setLetterSpacing(-4);
     }
-    label(this, 78, 410, "Sống sót 3 phút, sau đó hạ tàu mẹ.", 23);
+    label(this, 78, 410, "Survive 3 minutes, then destroy the mothership.", 23);
     const start = () => {
       tone(880, 0.22);
       this.scene.start("Game");
     };
-    button(this, 219, 496, "▶    BẮT ĐẦU", start);
+    button(this, 219, 496, "▶    START", start);
     this.input.keyboard!.once("keydown-ENTER", start);
     label(
       this,
       76,
       621,
       this.sys.game.device.input.touch
-        ? "Kéo để di chuyển     /     Tự động ngắm bắn"
-        : "WASD  /  ↑ ← ↓ →    Di chuyển       •       Tự động ngắm bắn       •       ESC    Tạm dừng",
+        ? "Drag to move     /     Auto-aim and auto-fire"
+        : "WASD  /  ↑ ← ↓ →    Move       •       Auto-aim and auto-fire       •       ESC    Pause",
       18,
       "#b5c8e7",
     );
@@ -121,15 +121,15 @@ export class UI extends Phaser.Scene {
     const g = this.scene.get("Game") as Game;
     this.add.rectangle(600, 44, 1200, 88, 0x05091f, 0.86);
     const hp = label(this, 32, 31, "♥  5", 26, "#ff7889");
-    const score = label(this, 163, 31, "ĐIỂM  0");
-    const level = label(this, 32, 65, "CẤP  1", 16, mint);
+    const score = label(this, 163, 31, "SCORE  0");
+    const level = label(this, 32, 65, "LEVEL  1", 16, mint);
     const clock = label(this, 600, 33, "03:00", 32, gold).setOrigin(0.5);
-    const hint = label(this, 600, 67, "TÀU MẸ XUẤT HIỆN SAU", 14).setOrigin(
+    const hint = label(this, 600, 67, "MOTHERSHIP ARRIVES IN", 14).setOrigin(
       0.5,
     );
-    listen(this, "score", (n) => score.setText("ĐIỂM  " + n));
+    listen(this, "score", (n) => score.setText("SCORE  " + n));
     listen(this, "hp", (n) => hp.setText("♥  " + n));
-    listen(this, "level", (n) => level.setText("CẤP  " + n));
+    listen(this, "level", (n) => level.setText("LEVEL  " + n));
     listen(this, "clock", (n) => {
       const left = 180 - n;
       if (left > 0)
@@ -142,7 +142,7 @@ export class UI extends Phaser.Scene {
     });
     listen(this, "boss", (n) => {
       clock.setText(n + " / 300");
-      hint.setText("TÀU MẸ");
+      hint.setText("MOTHERSHIP");
     });
     sound(this, 1080);
     const pause = () => {
@@ -194,10 +194,10 @@ export class UI extends Phaser.Scene {
           .setInteractive(),
       );
       const title = {
-        cards: "CHỌN NÂNG CẤP",
-        pause: "TẠM DỪNG",
-        won: "CHIẾN THẮNG",
-        lost: "TÀU ĐÃ BỊ HẠ",
+        cards: "CHOOSE AN UPGRADE",
+        pause: "PAUSED",
+        won: "VICTORY",
+        lost: "SHIP DESTROYED",
       }[mode];
       overlay.add(label(this, 600, 190, title, 55, mint).setOrigin(0.5));
       if (mode === "cards") {
@@ -217,7 +217,7 @@ export class UI extends Phaser.Scene {
             this,
             600,
             275,
-            "Điểm: " + g.score + "     /     Kỷ lục: " + best(),
+            "Score: " + g.score + "     /     Best: " + best(),
             24,
           ).setOrigin(0.5),
         );
@@ -226,7 +226,7 @@ export class UI extends Phaser.Scene {
             this,
             600,
             367,
-            mode === "pause" ? "TIẾP TỤC" : "CHƠI LẠI",
+            mode === "pause" ? "RESUME" : "PLAY AGAIN",
             () => {
               if (mode === "pause") pause();
               else {
@@ -237,7 +237,7 @@ export class UI extends Phaser.Scene {
           ),
         );
         overlay.add(
-          label(this, 600, 465, "VỀ MENU", 20)
+          label(this, 600, 465, "MAIN MENU", 20)
             .setOrigin(0.5)
             .setPadding(15)
             .setInteractive({ useHandCursor: true })
