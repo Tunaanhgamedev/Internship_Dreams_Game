@@ -1,0 +1,83 @@
+:root {
+  --bg-obsidian: #090d16;
+  --bg-abyss: #05070d;
+  --panel-slate: #131b2e;
+  --border-rune: #2c3e66;
+  --accent-crimson: #e11d48;
+  --accent-gold: #fbbf24;
+  --accent-sky: #38bdf8;
+  --text-ivory: #f1f5f9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-abyss);
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.09) 0%, transparent 55%),
+    radial-gradient(circle at 50% 85%, rgba(225, 29, 72, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg-obsidian) 0%, var(--bg-abyss) 100%);
+  color: var(--text-ivory);
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+/* QUAN TRỌNG: Dùng display: block cho khung chứa để Phaser.Scale.CENTER_BOTH
+   tính marginLeft / marginTop chuẩn xác tuyệt đối ra chính giữa màn hình,
+   không cộng dồn kép với CSS Flexbox justify-content: center */
+.arcade-sanctuary {
+  width: 100vw;
+  height: 100dvh;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-stage {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-stage canvas {
+  display: block;
+  border: 2px solid var(--border-rune);
+  box-shadow:
+    0 0 0 2px #0b101d,
+    0 20px 60px rgba(0, 0, 0, 0.78),
+    0 0 32px rgba(56, 189, 248, 0.12);
+  border-radius: 4px;
+  outline: none;
+}
+
+@media (max-width: 768px) {
+  .game-stage canvas {
+    border-width: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
