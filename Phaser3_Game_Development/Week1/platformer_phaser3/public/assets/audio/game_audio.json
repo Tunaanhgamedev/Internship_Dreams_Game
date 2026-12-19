@@ -1,0 +1,67 @@
+{
+  "resources": [
+    "assets/audio/game_audio.wav"
+  ],
+  "spritemap": {
+    "bgm_loop": {
+      "start": 0,
+      "end": 6.4,
+      "loop": true
+    },
+    "coin": {
+      "start": 6.6,
+      "end": 6.84,
+      "loop": false
+    },
+    "jump": {
+      "start": 7,
+      "end": 7.2,
+      "loop": false
+    },
+    "dash": {
+      "start": 7.4,
+      "end": 7.62,
+      "loop": false
+    },
+    "slash": {
+      "start": 7.8,
+      "end": 8,
+      "loop": false
+    },
+    "hit_enemy": {
+      "start": 8.2,
+      "end": 8.42,
+      "loop": false
+    },
+    "hit_boss": {
+      "start": 8.65,
+      "end": 8.95,
+      "loop": false
+    },
+    "player_hurt": {
+      "start": 9.15,
+      "end": 9.5,
+      "loop": false
+    },
+    "boss_telegraph": {
+      "start": 9.7,
+      "end": 10.2,
+      "loop": false
+    },
+    "checkpoint": {
+      "start": 10.4,
+      "end": 10.96,
+      "loop": false
+    },
+    "gameover": {
+      "start": 11.15,
+      "end": 12.1,
+      "loop": false
+    },
+    "victory": {
+      "start": 12.35,
+      "end": 13.75,
+      "loop": false
+    }
+  }
+}
