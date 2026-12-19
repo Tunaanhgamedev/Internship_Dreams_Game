@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/Internship_Dreams_Game/",
+  // Relative base works locally; CI overrides --base to match each site's GitHub Pages subpath.
+  base: "./",
 });

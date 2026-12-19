@@ -1,5 +1,4 @@
-
-name: Deploy Phaser Game
+name: Deploy Web Projects to GitHub Pages
 
 on:
   push:
@@ -11,6 +10,10 @@ permissions:
   contents: read
   pages: write
   id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -25,18 +28,17 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies
-        working-directory: Phaser3_Game_Development/Week1/phaser-pro-starter
-        run: npm install
-
-      - name: Build game
-        working-directory: Phaser3_Game_Development/Week1/phaser-pro-starter
-        run: npm run build
+      - name: Build and assemble GitHub Pages sites
+        env:
+          BASE_PREFIX: /${{ github.event.repository.name }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: node .github/scripts/deploy-sites.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: Phaser3_Game_Development/Week1/phaser-pro-starter/dist
+          path: _site
 
   deploy:
     needs: build
@@ -44,7 +46,9 @@ jobs:
 
     environment:
       name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
