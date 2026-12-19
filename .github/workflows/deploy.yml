@@ -3,7 +3,8 @@ name: Deploy Phaser Game
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -16,9 +17,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
 
@@ -26,11 +29,11 @@ jobs:
         working-directory: Phaser3_Game_Development/Week1/phaser-pro-starter
         run: npm install
 
-      - name: Build Vite project
+      - name: Build game
         working-directory: Phaser3_Game_Development/Week1/phaser-pro-starter
         run: npm run build
 
-      - name: Upload artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: Phaser3_Game_Development/Week1/phaser-pro-starter/dist
@@ -43,4 +46,5 @@ jobs:
       name: github-pages
 
     steps:
-      - uses: actions/deploy-pages@v4
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
