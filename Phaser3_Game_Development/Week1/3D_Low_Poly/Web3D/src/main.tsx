@@ -112,8 +112,8 @@ function Game(){
    <div><small>MÀN {String(index+1).padStart(2,'0')}　<span>{stars(best[index])}</span></small><strong>{l.name}</strong></div>
    <button aria-label="Âm thanh" onClick={()=>{save(best,!sound);settings({best,sound:!sound});if(!sound)tone(720)}}>{sound?'♫':'×'}</button>
   </header>
-  <div className="world" ref={host}/>
   <div className={'hint '+(error?'bad':'')} role="status">{error||l.hint}</div>
+  <div className="world" ref={host}/>
   <section>
    <div className="line">Chương trình <em>{code.length} / {l.par} ★</em>
     <button disabled={busy||!code} onClick={()=>reset(index,true)}>Xóa hết</button></div>
