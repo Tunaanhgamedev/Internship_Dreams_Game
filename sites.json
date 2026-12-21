@@ -9,6 +9,11 @@
       "path": "Phaser3_Game_Development/Week1/platformer_phaser3",
       "title": "Shadow Metroidvania",
       "description": "Week 1 · Phaser 3 Platformer"
+    },
+    {
+      "path": "Phaser3_Game_Development/Week1/3D_Low_Poly",
+      "title": "Robo Hạt Mầm",
+      "description": "Week 1 · Three.js 3D Low Poly"
     }
   ]
 }
