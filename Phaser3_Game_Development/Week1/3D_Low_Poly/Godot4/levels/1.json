@@ -1,0 +1,17 @@
+{
+  "name": "Bước chân đầu tiên",
+  "hint": "Chạm 3 lần vào Đi rồi bấm Chạy.",
+  "cards": "F",
+  "grid": [
+    ".#..",
+    "....",
+    "...G",
+    "..#."
+  ],
+  "start": [
+    0,
+    2,
+    1
+  ],
+  "par": 3
+}
