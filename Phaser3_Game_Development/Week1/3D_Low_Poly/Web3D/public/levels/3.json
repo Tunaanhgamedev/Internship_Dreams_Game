@@ -1,0 +1,17 @@
+{
+  "name": "Con đường xanh",
+  "hint": "Hãy nhìn mũi tên dưới chân Robo.",
+  "cards": "FLR",
+  "grid": [
+    "..#G",
+    ".#..",
+    "...#",
+    "..#."
+  ],
+  "start": [
+    0,
+    3,
+    1
+  ],
+  "par": 11
+}
