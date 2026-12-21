@@ -1,0 +1,19 @@
+{
+  "name": "Nhà máy năng lượng",
+  "hint": "Tìm công tắc trước khi qua cổng.",
+  "cards": "FLRJA",
+  "grid": [
+    "B.#..G",
+    "~.#.#.",
+    "..D.~B",
+    ".##.#.",
+    "..#.~.",
+    ".S#.#."
+  ],
+  "start": [
+    0,
+    4,
+    1
+  ],
+  "par": 22
+}
