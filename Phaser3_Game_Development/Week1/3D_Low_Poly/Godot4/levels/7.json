@@ -1,0 +1,18 @@
+{
+  "name": "Người vận chuyển",
+  "hint": "Đẩy thùng rồi rẽ vào lối vừa mở.",
+  "cards": "FLRP",
+  "grid": [
+    "..#..",
+    ".#G#.",
+    ".#B#.",
+    "..C..",
+    "..#.."
+  ],
+  "start": [
+    0,
+    3,
+    1
+  ],
+  "par": 5
+}
