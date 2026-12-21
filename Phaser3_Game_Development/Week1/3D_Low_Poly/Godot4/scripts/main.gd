@@ -107,6 +107,10 @@ func _ready():
 	menu_btn = button(header,"☷",choose,"ffffff",INK,25)
 	label(header,stretch(title),17)
 	audio_btn = button(header,"♫",toggle_sound,"ffffff",INK,24)
+	label(frame,hint,14)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.add_theme_stylebox_override("normal",style("ffffffdd",14))
+	hint.custom_minimum_size.y = 34
 	var window = SubViewportContainer.new()
 	window.stretch = true
 	window.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -116,10 +120,6 @@ func _ready():
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	window.add_child(viewport)
 	viewport.add_child(board)
-	label(frame,hint,14)
-	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.add_theme_stylebox_override("normal",style("ffffffdd",14))
-	hint.custom_minimum_size.y = 34
 	var panel = PanelContainer.new()
 	panel.add_theme_stylebox_override("panel",style("fffdf7",24))
 	frame.add_child(panel)
