@@ -1,0 +1,18 @@
+{
+  "name": "Nhảy qua suối",
+  "hint": "Đứng sát nước rồi chọn Nhảy.",
+  "cards": "FLRJ",
+  "grid": [
+    "..~.#",
+    ".#~..",
+    "..~BG",
+    "..~#.",
+    "#.~.."
+  ],
+  "start": [
+    0,
+    2,
+    1
+  ],
+  "par": 3
+}
