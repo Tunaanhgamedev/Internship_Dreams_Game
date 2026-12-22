@@ -17,7 +17,7 @@ Chạy `npm run build` để kiểm tra TypeScript và tạo thư mục `dist`. 
 
 ## Cách chơi
 
-1. Chọn **Chơi theo môn**, nhấn vào môn muốn chơi rồi chọn lớp 1–9. Bản đồ hiện 15 màn, ưu tiên môn đã chọn. Lớp 1–5 có 12 màn chơi được, lớp 6–9 có đủ 15 màn. **Đố mẹo** và **Tổng hợp** cũng cho chọn lớp trước khi vào bản đồ. Màn đầu của từng môn mở sẵn.
+1. Chọn **Chơi theo môn**, nhấn vào môn muốn chơi rồi chọn lớp 1–9. Chọn mức trên bản đồ. Lớp 1–5 có 36 màn chơi được, lớp 6–9 có đủ 45 màn. **Đố mẹo** và **Tổng hợp** cũng cho chọn lớp trước khi vào bản đồ. Màn đầu của từng môn mở sẵn.
 2. Xem mục tiêu phụ trước khi bắt đầu. Chạm dụng cụ để lắp, chọn **Từng bước** để xem từng sự kiện hoặc **Chạy thử** để xem toàn bộ. Trên điện thoại, cuộn khay hoặc bấm mũi tên hướng lên để xem thêm dụng cụ.
 3. Khi gặp lỗi, chọn **Dừng** nếu đang chạy rồi sửa thiết kế. **Gợi ý** có ba mức, dùng miễn phí. **Hoàn tác** lùi một thao tác, **Xóa hết** gỡ phần đang làm ở chặng hiện tại. **Đặt lại** cần xác nhận và giữ sao.
 4. Một sao mở màn tiếp theo trong môn. Hai sao cần thêm mục tiêu phụ. Để đạt ba sao, hoàn thành mục tiêu phụ ít nhất một lần và thắng bằng hai thiết kế khác nhau. Nhật ký giữ hai thiết kế thắng để mở lại và cải tiến.
@@ -27,6 +27,16 @@ Chạy `npm run build` để kiểm tra TypeScript và tạo thư mục `dist`. 
 Dùng Tab, Enter hoặc phím cách để thao tác trên máy tính. Ctrl+Z hoàn tác, Esc đóng cửa sổ hoặc dừng chạy thử. Nút loa trong khay đọc lại đề bằng giọng Việt hoặc Anh có sẵn trên máy. Khi thiếu giọng, xem chữ và hình minh họa. Cài đặt có tắt âm, nhạc nền và giảm chuyển động.
 
 **Lưu ý khi dùng chung máy**. Dữ liệu lưu trong localStorage với khóa `dao-sang-che:v1`, riêng cho từng trình duyệt và địa chỉ web, kể cả cổng. Chọn **Thêm bạn** để tạo hồ sơ mới. Không có đồng bộ nhiều thiết bị. Xóa dữ liệu trang sẽ xóa tiến trình.
+
+## Ba mức độ khó
+
+| Mức | Mã màn | Điều kiện qua màn |
+|---|---|---|
+| Dễ | 01–15 | Hoàn thành công trình gốc |
+| Trung bình | 16–30 | Giải một bài vận dụng và hoàn thành công trình |
+| Khó | 31–45 | Giải thêm bài nâng cao sau câu vận dụng rồi hoàn thành công trình |
+
+Ba mức dùng chung 15 cảnh, có tiến trình riêng và mở màn đầu độc lập theo môn. Các màn 11–13, 26–28 và 41–43 dành cho THCS. Thành tích cũ nằm ở mức Dễ. Mỗi mức có 120 cấu hình theo lớp, tổng cộng 360. Xem bài bổ sung trong `src/challenges.ts`.
 
 ## Gợi ý dành cho giáo viên
 

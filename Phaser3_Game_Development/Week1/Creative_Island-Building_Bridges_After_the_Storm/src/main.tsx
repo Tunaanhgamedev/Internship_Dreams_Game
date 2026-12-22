@@ -269,7 +269,7 @@ function App(){
     ['Nhìn từ trục giữa ra hai đầu.','Cảm biến phải chờ thuyền.','Bật còi, hạ chắn rồi chờ xe cuối qua.']:
     [hints[mission.id][0],mission.tip,mission.id===5?'Chọn cùng một hình ở hai ô sát trục.':hints[mission.id][1]]
   const prompt=mission.id!==15?mission.task:['Chọn bến cao, đặt trụ đối diện và giao gỗ.', 'Ghép hai nhịp cầu và cấp điện cho đèn.',mission.task][stage]
-  const overView=page==='class'?empty:p.books[p.grade+'-1']?.designs.at(-1)?.draft??empty
+  const overView=page==='class'?empty:[31,16,1].map(n=>p.books[p.grade+'-'+n]?.designs.at(-1)?.draft).find(Boolean)??empty
   const nextLabel=mission.id===15&&stage<2?'Thử chặng':'Chạy thử'
   return <main className={'app '+page+(save.reduced?' reduced':'')+(expanded?' expanded':'')+(isGame&&mission.id===15?' festival':'')}>
     <div className="view" onDragOver={e=>{if(isGame&&!running)e.preventDefault()}} onDrop={e=>{
@@ -336,7 +336,7 @@ function App(){
           {definitions.filter(def=>def.difficulty===rank).filter(def=>(def.subject==='Vật lí'?'Khoa học':def.subject)!==filter||!list.some(l=>l.id===def.id)).map(def=>{
             const l=list.find(v=>v.number===def.number)
             const closed=!l||locked(l)
-            return <button className="mission" key={def.id} disabled={closed} onClick={()=>{select(def.number);setPopup('preview')}}>
+            return <button className="mission" key={def.number} disabled={closed} onClick={()=>{select(def.number);setPopup('preview')}}>
               <span className="number">{pad(def.number)}</span>
               <span><b>{def.title}</b><small>{def.subject} · {l?difficulty[def.difficulty]:'Dành cho lớp 6–9'}</small></span>
               {closed?<LockKeyhole/>:<><Rating value={getStars(l)}/><ChevronRight/></>}</button>

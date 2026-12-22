@@ -21,8 +21,9 @@ export function challenges(l:Level):Puzzle[]{
     cards.push({question,choices,answer,hint})
   }
   function number(question:string,x:number,hint:string,delta=1){
-    const sign=(g+id+cards.length)%2?1:-1
-    ask(question,String(x),String(x+sign*delta),String(x-sign*delta),hint)
+    const mode=(g*id+cards.length+id)%3
+    const offsets=mode===0?[1,2]:mode===1&&x>2*delta?[-2,-1]:[-1,1]
+    ask(question,String(x),String(x+offsets[0]*delta),String(x+offsets[1]*delta),hint)
   }
   const k=g+2
   switch(id){
