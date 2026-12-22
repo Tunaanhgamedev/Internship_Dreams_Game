@@ -22,19 +22,19 @@ export function read():Save {
 export function write(save:Save){
   try{localStorage.setItem(storageKey,JSON.stringify(save));return true}catch{return false}
 }
-export const bookId=(l:Level)=>l.grade+'-'+l.id
+export const bookId=(l:Level)=>l.grade+'-'+l.number
 export function update(p:Profile,l:Level,book:RecordBook){
-  return {...p,books:{...p.books,[bookId(l)]:book},last:{...p.last,[l.grade]:l.id}}
+  return {...p,books:{...p.books,[bookId(l)]:book},last:{...p.last,[l.grade]:l.number}}
 }
 export function award(p:Profile,l:Level,book:RecordBook,result:ReturnType<typeof simulate>){
   if(!result.complete)return p
-  const best=p.rewards[l.id]??0
+  const best=p.rewards[l.number]??0
   const different=!book.designs.some(s=>s.key===result.key)
   const designs=different?[...book.designs,{key:result.key,draft:book.draft}].slice(-2):book.designs
   const bonus=result.bonus||book.stars>=2
   const stars=bonus?(designs.length>=2?3:2):1
   const updated=update(p,l,{...book,stars,designs})
-  return {...updated,rewards:{...p.rewards,[l.id]:Math.max(best,stars)}}
+  return {...updated,rewards:{...p.rewards,[l.number]:Math.max(best,stars)}}
 }
 export const furniture=[
   {label:'Ghế gỗ',wood:3,token:0},

@@ -19,7 +19,7 @@ import {Workshop,hints,extra} from './Workshop'
 const icons:Record<string,typeof Star>={'Toán':Calculator,'Tiếng Việt':BookOpen,'Tiếng Anh':Languages,'Mĩ thuật':Palette,'Khoa học':Zap,'Địa lí':Compass,'Tin học':Cpu,'Đố mẹo':Puzzle,'Tổng hợp':Boxes}
 const pad=(n:number)=>String(n).padStart(2,'0')
 const groupOf=(l:Level)=>l.subject==='Vật lí'?'Khoa học':l.subject
-const difficulty=['','Khởi động','Thử sức','Sáng chế']
+import {ranks as difficulty,challenges} from './challenges'
 type Page='home'|'topics'|'map'|'game'|'island'|'class'|'journal'
 type Popup='settings'|'profile'|'reset'|'won'|'preview'|'help'|null
 function Modal({children,title,onClose}:{children:ReactNode;title:string;onClose:()=>void}){
@@ -59,6 +59,7 @@ function App(){
   const [page,setPage]=useState<Page>('home')
   const [popup,setPopup]=useState<Popup>(null)
   const [filter,setFilter]=useState('Toán')
+  const [rank,setRank]=useState(1)
   const [selected,select]=useState(1)
   const [hint,setHint]=useState(0)
   const [feedback,report]=useState<SceneEvent>()
@@ -75,12 +76,12 @@ function App(){
   const [toast,say]=useState('')
   const p=save.profiles[save.active]
   const list=useMemo(()=>levels(p.grade),[p.grade])
-  const mission=list.find(v=>v.id===selected)??list[0]
+  const mission=list.find(v=>v.number===selected)??list[0]
   const book=p.books[bookId(mission)]??emptyBook()
   const {draft:d,stage}=book
   const isGame=page==='game',home=page==='home'
   const funds=wallet(p)
-  const restored=useMemo(()=>Object.keys(p.rewards).map(Number),[p.rewards])
+  const restored=useMemo(()=>Array.from(new Set(Object.keys(p.rewards).map(k=>(Number(k)-1)%15+1))),[p.rewards])
   const change=(next:Profile)=>setSave(s=>({...s,profiles:s.profiles.map((v,i)=>i===s.active?next:v)}))
   const event=running?.events[running.index]??feedback
   const action=event?.fail?'bad':event?'good':''
@@ -88,10 +89,10 @@ function App(){
   const total=classScore(save)
   const sound=save.sound
   const subject=(name:string)=>name==='Khoa học'?'Khoa học & Vật lí':name
-  const items=list.filter(v=>groupOf(v)===filter)
+  const items=list.filter(v=>v.difficulty===rank&&groupOf(v)===filter)
   const getStars=(l:Level)=>p.books[bookId(l)]?.stars??0
   const locked=(l:Level)=>{
-    const prev=list.filter(v=>v.id<l.id&&groupOf(v)===groupOf(l)).at(-1)
+    const prev=list.filter(v=>v.difficulty===l.difficulty&&v.id<l.id&&groupOf(v)===groupOf(l)).at(-1)
     return !!prev&&!getStars(prev)
   }
   const next=items.find(v=>v.id>mission.id&&!locked(v))
@@ -133,7 +134,7 @@ function App(){
     playSound(523,659)
   }
   function start(l:Level,design?:Draft){
-    select(l.id);setFilter(groupOf(l))
+    setRank(l.difficulty);select(l.number);setFilter(groupOf(l))
     const b=p.books[bookId(l)]??emptyBook()
     const next=design?{...b,draft:design,stage:l.id===15?2:0}:b
     change(update(p,l,next))
@@ -282,7 +283,7 @@ function App(){
     <header>
       {home?<button className="profile" onClick={()=>showProfile()}><Avatar id={p.avatar}/><span>{animalNames[p.avatar%8]} {save.active+1}</span><ChevronDown size={19}/></button>:
       <><button className="round" aria-label="Trở về" onClick={back}><ArrowLeft/></button>
-      <h1>{isGame&&<span>{pad(mission.id)} · </span>}{heading[page]}</h1></>}
+      <h1>{isGame&&<span>{pad(mission.number)} · </span>}{heading[page]}</h1></>}
       <div className="push"/>
       {isGame?<Rating value={book.stars}/>:<div className="wallet">
         <span><Star className="gold"/>{stars(p)}</span><i/><span><span className="log">🪵</span>{funds.wood}</span>
@@ -300,7 +301,7 @@ function App(){
             <button className="teal" onClick={()=>enter('map','Tổng hợp')}><Boxes/>Tổng hợp</button>
             <button className="purple" onClick={()=>enter('map','Đố mẹo')}><Puzzle/>Đố mẹo</button>
           </div>
-          {ongoing&&<button className="resume" onClick={()=>start(list.find(l=>l.id===ongoing)??list[0])}><Play fill="currentColor"/>Tiếp tục · {list.find(l=>l.id===ongoing)?.title}</button>}
+          {ongoing&&<button className="resume" onClick={()=>start(list.find(l=>l.number===ongoing)??list[0])}><Play fill="currentColor"/>Tiếp tục · {list.find(l=>l.number===ongoing)?.title}</button>}
         </div>
       </section>
       <nav className="shortcuts">
@@ -311,7 +312,7 @@ function App(){
     </>}
     {(page==='topics'||page==='map'||page==='journal')&&<div className="overlay">
       <div className="panel">
-        <div className="bar"><h2>{page==='topics'?'Em thích môn nào?':page==='journal'?'Thiết kế của em':'15 màn trên đảo'}</h2>
+        <div className="bar"><h2>{page==='topics'?'Em thích môn nào?':page==='journal'?'Thiết kế của em':'45 màn trên đảo'}</h2>
           {page!=='topics'&&<button className="grade" onClick={()=>showProfile(page)}>Lớp {p.grade}<ChevronDown/></button>}</div>
         {page==='topics'&&<div className="topics">
           {subjectNames.map((s,i)=>{
@@ -320,27 +321,29 @@ function App(){
               <b>{subject(s)}</b><small>Chọn lớp →</small></button>
           })}
         </div>}
-        {page==='map'&&<div className="missions" key={filter+p.grade}>
+        {page==='map'&&<div className="missions" key={filter+p.grade+rank}>
+          <div className="row ranks">{[1,2,3].map(r=><button key={r} aria-pressed={rank===r} onClick={()=>setRank(r)}>{difficulty[r]}</button>)}</div>
           <h3>{subject(filter)} · Lớp {p.grade}</h3>
+          <p>{['','Hoàn thành công trình.','Giải một bài vận dụng rồi xây công trình.','Giải cả bài vận dụng và bài nâng cao rồi xây công trình.'][rank]}</p>
           {items.map(l=>{
             const closed=locked(l)
-            return <button className="mission" key={l.id} disabled={closed} onClick={()=>{select(l.id);setPopup('preview')}}>
-              <span className="number">{closed?<LockKeyhole/>:pad(l.id)}</span><span><b>{l.title}</b><small>{l.zone} · {difficulty[l.difficulty]}</small></span>
+            return <button className="mission" key={l.number} disabled={closed} onClick={()=>{select(l.number);setPopup('preview')}}>
+              <span className="number">{closed?<LockKeyhole/>:pad(l.number)}</span><span><b>{l.title}</b><small>{l.zone} · {difficulty[l.difficulty]}</small></span>
               <Rating value={getStars(l)}/><ChevronRight/></button>
           })}
           {items.length>1&&<p>Đạt 1 sao để mở nhiệm vụ kế tiếp trong môn.</p>}
           <h3>Khám phá các môn khác</h3>
-          {definitions.filter(def=>(def.subject==='Vật lí'?'Khoa học':def.subject)!==filter||!list.some(l=>l.id===def.id)).map(def=>{
-            const l=list.find(v=>v.id===def.id)
+          {definitions.filter(def=>def.difficulty===rank).filter(def=>(def.subject==='Vật lí'?'Khoa học':def.subject)!==filter||!list.some(l=>l.id===def.id)).map(def=>{
+            const l=list.find(v=>v.number===def.number)
             const closed=!l||locked(l)
-            return <button className="mission" key={def.id} disabled={closed} onClick={()=>{select(def.id);setPopup('preview')}}>
-              <span className="number">{pad(def.id)}</span>
+            return <button className="mission" key={def.id} disabled={closed} onClick={()=>{select(def.number);setPopup('preview')}}>
+              <span className="number">{pad(def.number)}</span>
               <span><b>{def.title}</b><small>{def.subject} · {l?difficulty[def.difficulty]:'Dành cho lớp 6–9'}</small></span>
               {closed?<LockKeyhole/>:<><Rating value={getStars(l)}/><ChevronRight/></>}</button>
           })}
         </div>}
         {page==='journal'&&<div className="missions">
-          {list.filter(l=>getStars(l)).map(l=><article key={l.id}><div className="bar"><b>{l.title}</b><Rating value={getStars(l)}/></div>
+          {list.filter(l=>getStars(l)).map(l=><article key={l.number}><div className="bar"><b>{l.title} · {difficulty[l.difficulty]}</b><Rating value={getStars(l)}/></div>
             {bookContent(p.books[bookId(l)],l)}</article>)}
           {!stars(p)&&<div className="blank"><BookMarked/><h3>Trang đầu còn trống</h3><p>Hoàn thành nhiệm vụ để lưu thiết kế của em vào đây.</p>
             <button className="primary" onClick={()=>enter('topics')}>Chọn nhiệm vụ<ArrowRight/></button></div>}
@@ -354,7 +357,18 @@ function App(){
         </div><div className="bonus"><Star className="gold"/>{extra(mission)}</div>
         {mission.id===15&&<div className="row steps">{stages.map((s,i)=><button key={s} disabled={!!running||i>stage} aria-pressed={stage===i} onClick={()=>editBook({...book,stage:i})}>{i+1}. {s}</button>)}</div>}
         </div>
-        <fieldset disabled={!!running} className="tools" key={mission.id+'-'+stage}>
+        <fieldset disabled={!!running} className="tools" key={mission.number+'-'+stage}>
+          {stage===0&&challenges(mission).map((card,i)=>{
+            const field='question'+i
+            return <div key={field} data-tool={field} className={'tool challenge '+(focus===field?'focus':'')}>
+              <div className="label"><b>{i?'Nâng cao':'Vận dụng'} · {i+1}</b>
+                <button className="round" aria-label="Đọc câu hỏi" onClick={()=>readTask(card.question,mission.id===4)}><Volume2/></button>
+              </div>
+              <p>{card.question}</p>
+              <div className="row wrap">{card.choices.map((choice,j)=><button key={j} aria-pressed={d[field]?.[0]===j} onClick={()=>edit(field,[j])}>{choice}</button>)}</div>
+              {hint>0&&<p>{card.hint}</p>}
+            </div>
+          })}
           <Workshop l={mission} d={d} edit={edit} stage={stage} focus={focus} hint={hint} read={readTask} won={book.stars>0}/>
         </fieldset>
         <div className="controls">
@@ -402,7 +416,7 @@ function App(){
       </div>}
       {gradePicker?<><h3>Em đang học lớp mấy?</h3>
       <div className="gradegrid">{grades.map(g=><button key={g} aria-pressed={grade===g} onClick={()=>chooseProfile(g)}>Lớp {g}</button>)}</div>
-      <p>Tiểu học chơi 12 màn. Từ lớp 6, em có thể chơi đủ 15 màn.</p></>:
+      <p>Ba mức Dễ, Trung bình và Khó. Tiểu học chơi 36 màn, THCS chơi 45 màn.</p></>:
       <button className="primary full" onClick={()=>chooseProfile()}>Chọn bạn <ArrowRight/></button>}
     </Modal>}
     {popup==='settings'&&<Modal title="Cài đặt" onClose={()=>setPopup(null)}>
@@ -420,9 +434,9 @@ function App(){
       <p>⭐ Hoàn thành nhiệm vụ<br/>⭐⭐ Đạt thêm mục tiêu phụ<br/>⭐⭐⭐ Thắng bằng hai thiết kế khác nhau và đạt mục tiêu phụ ít nhất một lần.</p>
       <button className="primary full" onClick={()=>setPopup(null)}>Đã hiểu</button>
     </Modal>}
-    {popup==='preview'&&<Modal title={pad(mission.id)+' · '+mission.title} onClose={()=>setPopup(null)}>
+    {popup==='preview'&&<Modal title={pad(mission.number)+' · '+mission.title} onClose={()=>setPopup(null)}>
       <div className="preview"><span>{['','📚','🪵','🌳','🏗️','🍃','💡','🗺️','🚢','⚓','⚖️','🥭','🏪','🔌','⛵','🎉'][mission.id]}</span>
-        <div><strong>{mission.zone}</strong><p>{mission.goal}</p></div></div>
+        <div><strong>{mission.zone}</strong><p>{difficulty[mission.difficulty]} · {mission.goal}</p>{mission.difficulty>1&&<small>Giải thêm {mission.difficulty-1} bài trước khi chạy thử.</small>}</div></div>
       <p className="bonus"><Star className="gold"/>{extra(mission)}</p>
       <p>Để đạt 3 sao, em hãy hoàn thành mục tiêu phụ và tìm thêm một cách làm khác.</p>
       <button className="primary full" onClick={()=>start(mission)}><Play fill="currentColor"/>{Object.keys(d).length?'Tiếp tục':'Bắt đầu'}</button>

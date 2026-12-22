@@ -119,6 +119,13 @@ header .rating{background:#fffef2;padding:8px 10px;border-radius:20px}
 progress{width:100%;accent-color:#15b991;height:24px}
 .reduced *{transition:none!important;animation:none!important}
 .resize{display:none}
+.challenge{background:#ecf8ff;border-radius:15px;padding:10px}
+.challenge .label{justify-content:space-between;color:#106485}
+.challenge .label b{margin-left:0}
+.challenge p{margin:7px 0}
+.challenge .round{width:44px;height:44px}
+.ranks button{border-radius:13px;min-width:0}
+.ranks button:last-child[aria-pressed=true]{background:#ffebce;border-color:#d6812a;color:#8a410d;box-shadow:0 3px #c77522}
 .mirror .squares{justify-content:flex-start;flex-direction:row-reverse;align-content:flex-start}
 .mirror .squares+.squares{flex-direction:row}
 .mirror .squares button{flex:none}

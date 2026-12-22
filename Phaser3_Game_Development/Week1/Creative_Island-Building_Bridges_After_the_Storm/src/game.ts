@@ -1,13 +1,19 @@
+import {challenges,episodes} from './challenges'
 export interface GradeVariant { grade:number; args:number[]; task:string; tip:string }
 export interface LevelDefinition {
   id:number; title:string; subject:string; zone:string; rule:string; difficulty:number
   goal:string; bonus:string; variants:GradeVariant[]
 }
-export type Level = LevelDefinition & GradeVariant
+export type Level = LevelDefinition & GradeVariant & {number:number}
 export type Draft = Record<string, number[]>
 export type Motion = 'drive'|'fall'|'bump'|'fold'|'zip'|'short'|'sag'|'light'|'boat'|'wave'|'move'|'tilt'|'win'
 export interface SceneEvent { focus:string; text:string; motion?:Motion; fail?:boolean; stage:number; item?:number }
-export const definitions = Object.values(import.meta.glob<LevelDefinition>('./levels/*.json', {eager:true, import:'default'})).sort((a,b)=>a.id-b.id)
+const templates = Object.values(import.meta.glob<LevelDefinition>('./levels/*.json', {eager:true, import:'default'})).sort((a,b)=>a.id-b.id)
+// Geometry and rules share the template id. Progress uses the stable episode number.
+export const definitions=[1,2,3].flatMap(difficulty=>templates.map(l=>({
+  ...l, difficulty, number:l.id+15*(difficulty-1),
+  title:difficulty===1?l.title:episodes[l.id-1][difficulty-2]
+})))
 export function levels(grade:number):Level[] {
   return definitions.flatMap(l=>l.variants.filter(v=>v.grade===grade).map(v=>({...l,...v})))
 }
@@ -18,7 +24,7 @@ export const rules = ['Hạ chắn','Bật còi','Chờ trống','Nâng cầu','
 export const flowers = ['Lá','Sóng','Hoa']
 export const stages = ['Chọn tuyến','Dựng cầu','Khai hội']
 export const stageKeys = [
-  ['bank','post','sign','cargo','packs','pairs'],
+  ['question0','question1','bank','post','sign','cargo','packs','pairs'],
   ['pier','a','b','wire','lampA','lampB','master'],
   ['seq','sensor','pattern']
 ]
@@ -141,6 +147,10 @@ export function simulate(l:Level,d:Draft,stage=0){
     key=seq.join('')
   }
 
+  for(const [i,card] of challenges(l).entries()){
+    const field='question'+i
+    if(!check(at(field)===card.answer,field,at(field)<0?'Hãy giải bài '+(i+1)+' trước khi chạy.':card.hint))break
+  }
   switch(id){
     case 1:{
       const {laid,counts}=bridgeSteps(l,d)
