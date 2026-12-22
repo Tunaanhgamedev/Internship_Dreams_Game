@@ -1,0 +1,16 @@
+{
+  "id": 9, "title": "Ván quá ngắn", "subject": "Đố mẹo", "zone": "Cầu đường", "rule": "support", "difficulty": 2,
+  "goal": "Hai đầu mỗi tấm ván đều cần chỗ tựa.",
+  "bonus": "Giữ phao để chở hàng.",
+  "variants": [
+    {"grade":1,"args":[1],"task":"Bắc cầu 2 m bằng hai ván 1 m. Hai đầu ván cần chỗ tựa.","tip":"Tìm chỗ tựa tại mốc 1 m."},
+    {"grade":2,"args":[2],"task":"Bắc cầu 4 m bằng hai ván 2 m. Hai đầu ván cần chỗ tựa.","tip":"Tìm chỗ tựa tại mốc 2 m."},
+    {"grade":3,"args":[3],"task":"Bắc cầu 6 m bằng hai ván 3 m. Hai đầu ván cần chỗ tựa.","tip":"Tìm chỗ tựa tại mốc 3 m."},
+    {"grade":4,"args":[4],"task":"Bắc cầu 8 m bằng hai ván 4 m. Hai đầu ván cần chỗ tựa.","tip":"Tìm chỗ tựa tại mốc 4 m."},
+    {"grade":5,"args":[5],"task":"Bắc cầu 10 m bằng hai ván 5 m. Hai đầu ván cần chỗ tựa.","tip":"Tìm chỗ tựa tại mốc 5 m."},
+    {"grade":6,"args":[6],"task":"Bắc cầu 12 m bằng hai ván 6 m. Hai đầu ván cần chỗ tựa.","tip":"Tìm chỗ tựa tại mốc 6 m."},
+    {"grade":7,"args":[8],"task":"Bắc cầu 16 m bằng hai ván 8 m. Hai đầu ván cần chỗ tựa.","tip":"Tìm chỗ tựa tại mốc 8 m."},
+    {"grade":8,"args":[10],"task":"Bắc cầu 20 m bằng hai ván 10 m. Hai đầu ván cần chỗ tựa.","tip":"Tìm chỗ tựa tại mốc 10 m."},
+    {"grade":9,"args":[12],"task":"Bắc cầu 24 m bằng hai ván 12 m. Hai đầu ván cần chỗ tựa.","tip":"Tìm chỗ tựa tại mốc 12 m."}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": 10, "title": "Cầu bập bênh", "subject": "Vật lí", "zone": "Cầu đường", "rule": "balance", "difficulty": 2,
+  "goal": "Đặt bao bên phải để cân bằng cầu.",
+  "bonus": "Chỉ dùng một bao nhẹ hơn kiện bên trái.",
+  "variants": [
+    {"grade":1,"args":[2,1],"task":"Cân kiện 2 kg cách trục 1 ô bên trái.","tip":"Thử một nửa của 2 kg ở xa hơn."},
+    {"grade":2,"args":[4,1],"task":"Cân kiện 4 kg cách trục 1 ô bên trái.","tip":"Thử một nửa của 4 kg ở xa hơn."},
+    {"grade":3,"args":[4,2],"task":"Cân kiện 4 kg cách trục 2 ô bên trái.","tip":"Mỗi bên cần tạo cùng tích 4 × 2."},
+    {"grade":4,"args":[6,2],"task":"Cân kiện 6 kg cách trục 2 ô bên trái.","tip":"Mỗi bên cần tạo cùng tích 6 × 2."},
+    {"grade":5,"args":[8,1],"task":"Cân kiện 8 kg cách trục 1 ô bên trái.","tip":"Mỗi bên cần tạo cùng tích 8 × 1."},
+    {"grade":6,"args":[8,2],"task":"Cân kiện 8 kg cách trục 2 ô bên trái.","tip":"Mỗi bên cần tạo cùng tích 8 × 2."},
+    {"grade":7,"args":[12,1],"task":"Cân kiện 12 kg cách trục 1 ô bên trái.","tip":"Mỗi bên cần tạo cùng tích 12 × 1."},
+    {"grade":8,"args":[12,2],"task":"Cân kiện 12 kg cách trục 2 ô bên trái.","tip":"Mỗi bên cần tạo cùng tích 12 × 2."},
+    {"grade":9,"args":[16,2],"task":"Cân kiện 16 kg cách trục 2 ô bên trái.","tip":"Mỗi bên cần tạo cùng tích 16 × 2."}
+  ]
+}

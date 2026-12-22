@@ -1,0 +1,16 @@
+{
+  "id": 2, "title": "Chuyến gỗ", "subject": "Toán", "zone": "Chợ đảo", "rule": "market", "difficulty": 1,
+  "goal": "Mua đúng số gỗ để sửa chợ.",
+  "bonus": "Tiết kiệm tiền mua gỗ.",
+  "variants": [
+    {"grade":1,"args":[4,2,3],"task":"Mua đúng 4 m gỗ với 8 xu.","tip":"So giá hai gói nhỏ với 3 cho một gói đôi."},
+    {"grade":2,"args":[6,2,3],"task":"Mua đúng 6 m gỗ với 12 xu.","tip":"So giá hai gói nhỏ với 3 cho một gói đôi."},
+    {"grade":3,"args":[4,6,11],"task":"Mua đúng 4 m gỗ với 24 nghìn.","tip":"So giá hai gói nhỏ với 11 cho một gói đôi."},
+    {"grade":4,"args":[6,5,9],"task":"Mua đúng 6 m gỗ với 30 nghìn.","tip":"So giá hai gói nhỏ với 9 cho một gói đôi."},
+    {"grade":5,"args":[8,6,11],"task":"Mua đúng 8 m gỗ với 48 nghìn.","tip":"So giá hai gói nhỏ với 11 cho một gói đôi."},
+    {"grade":6,"args":[10,7,13],"task":"Mua đúng 10 m gỗ với 70 nghìn.","tip":"So giá hai gói nhỏ với 13 cho một gói đôi."},
+    {"grade":7,"args":[12,8,14],"task":"Mua đúng 12 m gỗ với 96 nghìn.","tip":"So giá hai gói nhỏ với 14 cho một gói đôi."},
+    {"grade":8,"args":[14,9,16],"task":"Mua đúng 14 m gỗ với 126 nghìn.","tip":"So giá hai gói nhỏ với 16 cho một gói đôi."},
+    {"grade":9,"args":[16,12,21],"task":"Mua đúng 16 m gỗ với 192 nghìn.","tip":"So giá hai gói nhỏ với 21 cho một gói đôi."}
+  ]
+}

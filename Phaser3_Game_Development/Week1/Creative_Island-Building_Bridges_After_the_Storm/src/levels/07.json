@@ -1,0 +1,16 @@
+{
+  "id": 7, "title": "Đường tránh lũ", "subject": "Địa lí", "zone": "Cầu đường", "rule": "flood", "difficulty": 2,
+  "goal": "Vạch đường nối hai kho trên vùng đất khô.",
+  "bonus": "Đi theo tuyến ngắn nhất.",
+  "variants": [
+    {"grade":1,"args":[1],"task":"Nối hai kho khi nước lên 1 m. Đường dài tối đa 8 ô.","tip":"Tránh các ô cao không quá 1 m."},
+    {"grade":2,"args":[2],"task":"Nối hai kho khi nước lên 2 m. Đường dài tối đa 8 ô.","tip":"Tránh các ô cao không quá 2 m."},
+    {"grade":3,"args":[3],"task":"Nối hai kho khi nước lên 3 m. Đường dài tối đa 80 m.","tip":"Tránh các ô cao không quá 3 m."},
+    {"grade":4,"args":[2],"task":"Nối hai kho khi nước lên 2 m. Đường dài tối đa 80 m.","tip":"Tránh các ô cao không quá 2 m."},
+    {"grade":5,"args":[4],"task":"Nối hai kho khi nước lên 4 m. Đường dài tối đa 80 m.","tip":"Tránh các ô cao không quá 4 m."},
+    {"grade":6,"args":[5],"task":"Nối hai kho khi nước lên 5 m. Đường dài tối đa 80 m.","tip":"Tránh các ô cao không quá 5 m."},
+    {"grade":7,"args":[6],"task":"Nối hai kho khi nước lên 6 m. Đường dài tối đa 80 m.","tip":"Tránh các ô cao không quá 6 m."},
+    {"grade":8,"args":[7],"task":"Nối hai kho khi nước lên 7 m. Đường dài tối đa 80 m.","tip":"Tránh các ô cao không quá 7 m."},
+    {"grade":9,"args":[8],"task":"Nối hai kho khi nước lên 8 m. Đường dài tối đa 80 m.","tip":"Tránh các ô cao không quá 8 m."}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": 12, "title": "Quầy vật liệu", "subject": "Toán", "zone": "Chợ đảo", "rule": "trade", "difficulty": 3,
+  "goal": "Chọn một nhà cung cấp có lãi cho cả lô.",
+  "bonus": "Đạt mức lãi cao nhất.",
+  "variants": [
+    {"grade":6,"args":[5,10,20,9],"task":"Mua 5 ván rồi bán cả lô 50 nghìn để có lãi.","tip":"Tính 20% của 10 nghìn."},
+    {"grade":7,"args":[8,15,20,13],"task":"Mua 8 ván rồi bán cả lô 120 nghìn để có lãi.","tip":"Tính 20% của 15 nghìn."},
+    {"grade":8,"args":[10,12,10,11],"task":"Mua 10 ván rồi bán cả lô 120 nghìn để có lãi.","tip":"Tính 10% của 12 nghìn."},
+    {"grade":9,"args":[12,20,15,18],"task":"Mua 12 ván rồi bán cả lô 240 nghìn để có lãi.","tip":"Tính 15% của 20 nghìn."}
+  ]
+}

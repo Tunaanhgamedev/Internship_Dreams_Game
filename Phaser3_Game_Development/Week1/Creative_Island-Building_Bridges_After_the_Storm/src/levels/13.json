@@ -1,0 +1,11 @@
+{
+  "id": 13, "title": "Hai đèn độc lập", "subject": "Vật lí", "zone": "Trạm điện", "rule": "parallel", "difficulty": 3,
+  "goal": "Nối hai đèn để tháo một đèn, đèn kia vẫn sáng.",
+  "bonus": "Lắp công tắc tổng tắt cả hai đèn.",
+  "variants": [
+    {"grade":6,"args":[0],"task":"Nối hai đèn 6 V độc lập vào nguồn 6 V.","tip":"Mỗi đèn cần nhận đủ 6 V khi đèn kia bị tháo."},
+    {"grade":7,"args":[1],"task":"Nối hai đèn 7 V độc lập vào nguồn 7 V.","tip":"Mỗi đèn cần nhận đủ 7 V khi đèn kia bị tháo."},
+    {"grade":8,"args":[2],"task":"Nối hai đèn 8 V độc lập vào nguồn 8 V.","tip":"Mỗi đèn cần nhận đủ 8 V khi đèn kia bị tháo."},
+    {"grade":9,"args":[3],"task":"Nối hai đèn 9 V độc lập vào nguồn 9 V.","tip":"Mỗi đèn cần nhận đủ 9 V khi đèn kia bị tháo."}
+  ]
+}

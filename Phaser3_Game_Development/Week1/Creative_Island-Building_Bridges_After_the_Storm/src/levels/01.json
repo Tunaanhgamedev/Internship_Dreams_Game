@@ -1,0 +1,16 @@
+{
+  "id": 1, "title": "Xe sách", "subject": "Toán", "zone": "Cầu đường", "rule": "span", "difficulty": 1,
+  "goal": "Lắp ván để xe sách qua suối.",
+  "bonus": "Dùng đủ ba loại ván.",
+  "variants": [
+    {"grade":1,"args":[6,3,2,1],"task":"Ghép đủ 6 ô để xe sách qua suối.","tip":"Đếm từng ô bằng ngón tay."},
+    {"grade":2,"args":[10,5,3,2],"task":"Ghép đủ 10 ô để xe sách qua suối.","tip":"Gộp các nhóm nhỏ trước."},
+    {"grade":3,"args":[12,6,4,2],"task":"Ghép đủ 12 ô để xe sách qua suối.","tip":"Tách thành các nhóm bằng nhau."},
+    {"grade":4,"args":[8,4,2,1],"task":"Ghép đủ 8 vạch cho cầu dài 1 m để xe sách qua suối.","tip":"Quy về các phần bằng nhau."},
+    {"grade":5,"args":[10,5,3,2],"task":"Ghép đủ 10 vạch cho cầu dài 1 m để xe sách qua suối.","tip":"Đổi về cùng một đơn vị."},
+    {"grade":6,"args":[6,3,2,1],"task":"Ghép đủ 6 vạch cho cầu dài 1 m để xe sách qua suối.","tip":"So sánh các cách ghép khác nhau."},
+    {"grade":7,"args":[12,6,4,2],"task":"Ghép đủ 12 vạch cho cầu dài 1 m để xe sách qua suối.","tip":"Kiểm tra tỉ lệ từng đoạn."},
+    {"grade":8,"args":[8,4,3,1],"task":"Ghép đủ 8 vạch cho cầu dài 1 m để xe sách qua suối.","tip":"Xét cả phần còn thiếu và phần dư."},
+    {"grade":9,"args":[12,6,3,1],"task":"Ghép đủ 12 vạch cho cầu dài 1 m để xe sách qua suối.","tip":"Tìm cách tận dụng các mảnh ít dùng."}
+  ]
+}

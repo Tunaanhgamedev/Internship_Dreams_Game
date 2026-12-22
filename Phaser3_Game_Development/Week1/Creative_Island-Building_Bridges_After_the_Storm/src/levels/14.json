@@ -1,0 +1,16 @@
+{
+  "id": 14, "title": "Qua sông một lượt", "subject": "Đố mẹo", "zone": "Chợ đảo", "rule": "ferry", "difficulty": 3,
+  "goal": "Chia bốn kiện lên bè trong tối đa ba chuyến. Bè tự quay về.",
+  "bonus": "Chuyển hết trong hai chuyến.",
+  "variants": [
+    {"grade":1,"args":[1,1,2,2,3],"task":"Bè chở tối đa 3 kg. Chuyển đủ hàng trong 3 chuyến hoặc ít hơn.","tip":"Tìm bạn đồng hành cho kiện 2 kg."},
+    {"grade":2,"args":[1,2,2,3,4],"task":"Bè chở tối đa 4 kg. Chuyển đủ hàng trong 3 chuyến hoặc ít hơn.","tip":"Tìm bạn đồng hành cho kiện 3 kg."},
+    {"grade":3,"args":[1,2,3,4,6],"task":"Bè chở tối đa 6 kg. Chuyển đủ hàng trong 3 chuyến hoặc ít hơn.","tip":"Tìm bạn đồng hành cho kiện 4 kg."},
+    {"grade":4,"args":[2,3,4,5,7],"task":"Bè chở tối đa 7 kg. Chuyển đủ hàng trong 3 chuyến hoặc ít hơn.","tip":"Tìm bạn đồng hành cho kiện 5 kg."},
+    {"grade":5,"args":[2,4,5,6,9],"task":"Bè chở tối đa 9 kg. Chuyển đủ hàng trong 3 chuyến hoặc ít hơn.","tip":"Tìm bạn đồng hành cho kiện 6 kg."},
+    {"grade":6,"args":[3,4,5,7,10],"task":"Bè chở tối đa 10 kg. Chuyển đủ hàng trong 3 chuyến hoặc ít hơn.","tip":"Tìm bạn đồng hành cho kiện 7 kg."},
+    {"grade":7,"args":[4,5,6,8,12],"task":"Bè chở tối đa 12 kg. Chuyển đủ hàng trong 3 chuyến hoặc ít hơn.","tip":"Tìm bạn đồng hành cho kiện 8 kg."},
+    {"grade":8,"args":[5,7,9,10,16],"task":"Bè chở tối đa 16 kg. Chuyển đủ hàng trong 3 chuyến hoặc ít hơn.","tip":"Tìm bạn đồng hành cho kiện 10 kg."},
+    {"grade":9,"args":[6,9,10,13,19],"task":"Bè chở tối đa 19 kg. Chuyển đủ hàng trong 3 chuyến hoặc ít hơn.","tip":"Tìm bạn đồng hành cho kiện 13 kg."}
+  ]
+}

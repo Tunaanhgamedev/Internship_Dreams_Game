@@ -1,0 +1,16 @@
+{
+  "id": 4, "title": "The blue crane", "subject": "Tiếng Anh", "zone": "Chợ đảo", "rule": "cargo", "difficulty": 1,
+  "goal": "Đọc phiếu và điều cẩu giao hàng.",
+  "bonus": "Nghe phiếu thứ hai và giao đúng dây thừng.",
+  "variants": [
+    {"grade":1,"args":[1,0,0],"task":"Move one short plank to the west bank.","tip":"West là tây, bên trái."},
+    {"grade":2,"args":[2,1,1],"task":"Move two long planks to the east bank.","tip":"East là đông, bên phải."},
+    {"grade":3,"args":[2,0,1],"task":"Move two short planks to the east bank.","tip":"East là đông, bên phải."},
+    {"grade":4,"args":[3,1,0],"task":"Move three long planks to the west bank.","tip":"West là tây, bên trái."},
+    {"grade":5,"args":[4,0,0],"task":"Move four short planks to the west bank.","tip":"West là tây, bên trái."},
+    {"grade":6,"args":[5,1,1],"task":"Move five long planks to the east bank.","tip":"East là đông, bên phải."},
+    {"grade":7,"args":[4,1,0],"task":"Move four long planks to the west bank.","tip":"West là tây, bên trái."},
+    {"grade":8,"args":[6,0,1],"task":"Move six short planks to the east bank.","tip":"East là đông, bên phải."},
+    {"grade":9,"args":[7,0,0],"task":"Move seven short planks to the west bank.","tip":"West là tây, bên trái."}
+  ]
+}

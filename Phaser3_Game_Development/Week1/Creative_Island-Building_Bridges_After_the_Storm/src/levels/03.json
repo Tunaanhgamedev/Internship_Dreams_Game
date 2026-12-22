@@ -1,0 +1,16 @@
+{
+  "id": 3, "title": "Hai bờ", "subject": "Tiếng Việt", "zone": "Cầu đường", "rule": "sign", "difficulty": 1,
+  "goal": "Đặt trụ ở bờ có cây, đặt biển trước dốc theo chiều xe.",
+  "bonus": "Thêm mái che sau biển, trước dốc.",
+  "variants": [
+    {"grade":1,"args":[0],"task":"Đặt trụ ở bờ có cây đa, đặt biển trước dốc.","tip":"Tìm cây đa trước khi chọn bờ."},
+    {"grade":2,"args":[1],"task":"Đặt trụ ở bờ có cây dừa, đặt biển trước dốc.","tip":"Tìm cây dừa trước khi chọn bờ."},
+    {"grade":3,"args":[0],"task":"Đặt trụ ở bờ có cây phượng, đặt biển trước dốc.","tip":"Tìm cây phượng trước khi chọn bờ."},
+    {"grade":4,"args":[1,0],"task":"Đặt trụ ở bờ đối diện cây bàng. Xe phải gặp biển trước dốc.","tip":"Bờ có cây bàng ở bên trái. Trụ nằm ở bờ còn lại."},
+    {"grade":5,"args":[0,1],"task":"Đặt trụ ở bờ đối diện cây thông. Xe phải gặp biển trước dốc.","tip":"Bờ có cây thông ở bên phải. Trụ nằm ở bờ còn lại."},
+    {"grade":6,"args":[1,0],"task":"Đặt trụ ở bờ đối diện cây xoài. Xe phải gặp biển trước dốc.","tip":"Bờ có cây xoài ở bên trái. Trụ nằm ở bờ còn lại."},
+    {"grade":7,"args":[0,1],"task":"Đặt trụ ở bờ đối diện bụi tre. Xe phải gặp biển trước dốc.","tip":"Bờ có bụi tre ở bên phải. Trụ nằm ở bờ còn lại."},
+    {"grade":8,"args":[1,0],"task":"Đặt trụ ở bờ đối diện bụi trúc. Xe phải gặp biển trước dốc.","tip":"Bờ có bụi trúc ở bên trái. Trụ nằm ở bờ còn lại."},
+    {"grade":9,"args":[0,1],"task":"Đặt trụ ở bờ đối diện cây cau. Xe phải gặp biển trước dốc.","tip":"Bờ có cây cau ở bên phải. Trụ nằm ở bờ còn lại."}
+  ]
+}

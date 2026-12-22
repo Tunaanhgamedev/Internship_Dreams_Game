@@ -1,0 +1,16 @@
+{
+  "id": 15, "title": "Lễ hội nối đảo", "subject": "Tổng hợp", "zone": "Bến thuyền", "rule": "festival", "difficulty": 3,
+  "goal": "Khôi phục cầu cho xe và thuyền hoa cùng dự hội.",
+  "bonus": "Để dành ít nhất 3 gỗ làm sân khấu.",
+  "variants": [
+    {"grade":1,"args":[1],"task":"Mở hội cho 1 thuyền hoa và xe diễu hành.","tip":"Chỉ nâng cầu khi đường đã trống để 1 thuyền đi cùng lượt."},
+    {"grade":2,"args":[2],"task":"Mở hội cho 2 thuyền hoa và xe diễu hành.","tip":"Chỉ nâng cầu khi đường đã trống để 2 thuyền đi cùng lượt."},
+    {"grade":3,"args":[3],"task":"Mở hội cho 3 thuyền hoa và xe diễu hành.","tip":"Chỉ nâng cầu khi đường đã trống để 3 thuyền đi cùng lượt."},
+    {"grade":4,"args":[4],"task":"Mở hội cho 4 thuyền hoa và xe diễu hành.","tip":"Chỉ nâng cầu khi đường đã trống để 4 thuyền đi cùng lượt."},
+    {"grade":5,"args":[5],"task":"Mở hội cho 5 thuyền hoa và xe diễu hành.","tip":"Chỉ nâng cầu khi đường đã trống để 5 thuyền đi cùng lượt."},
+    {"grade":6,"args":[6],"task":"Mở hội cho 6 thuyền hoa và xe diễu hành.","tip":"Chỉ nâng cầu khi đường đã trống để 6 thuyền đi cùng lượt."},
+    {"grade":7,"args":[7],"task":"Mở hội cho 7 thuyền hoa và xe diễu hành.","tip":"Chỉ nâng cầu khi đường đã trống để 7 thuyền đi cùng lượt."},
+    {"grade":8,"args":[8],"task":"Mở hội cho 8 thuyền hoa và xe diễu hành.","tip":"Chỉ nâng cầu khi đường đã trống để 8 thuyền đi cùng lượt."},
+    {"grade":9,"args":[9],"task":"Mở hội cho 9 thuyền hoa và xe diễu hành.","tip":"Chỉ nâng cầu khi đường đã trống để 9 thuyền đi cùng lượt."}
+  ]
+}

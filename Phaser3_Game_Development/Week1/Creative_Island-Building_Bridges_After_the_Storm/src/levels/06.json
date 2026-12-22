@@ -1,0 +1,16 @@
+{
+  "id": 6, "title": "Đèn sương", "subject": "Khoa học", "zone": "Trạm điện", "rule": "wire", "difficulty": 2,
+  "goal": "Nối dây từ nguồn qua công tắc đến đèn rồi về nguồn theo dây có sẵn.",
+  "bonus": "Đi qua tối đa 4 ô trung gian.",
+  "variants": [
+    {"grade":1,"args":[4],"task":"Nối nguồn qua công tắc số 5 đến bóng đèn.","tip":"Dây cần ghé ô 5."},
+    {"grade":2,"args":[1],"task":"Nối nguồn qua công tắc số 2 đến bóng đèn.","tip":"Dây cần ghé ô 2."},
+    {"grade":3,"args":[3],"task":"Nối nguồn qua công tắc số 4 đến bóng đèn.","tip":"Dây cần ghé ô 4."},
+    {"grade":4,"args":[5],"task":"Nối nguồn qua công tắc số 6 đến bóng đèn.","tip":"Dây cần ghé ô 6."},
+    {"grade":5,"args":[7],"task":"Nối nguồn qua công tắc số 8 đến bóng đèn.","tip":"Dây cần ghé ô 8."},
+    {"grade":6,"args":[4,1],"task":"Nối mạch qua cả công tắc ô 5 và cảm biến ô 2.","tip":"Từ nguồn, tìm đường qua ô 2 rồi đến ô 5."},
+    {"grade":7,"args":[1,5],"task":"Nối mạch qua cả công tắc ô 2 và cảm biến ô 6.","tip":"Từ nguồn, tìm đường qua ô 2 rồi đến ô 6."},
+    {"grade":8,"args":[3,7],"task":"Nối mạch qua cả công tắc ô 4 và cảm biến ô 8.","tip":"Từ nguồn, tìm đường qua ô 4 rồi đến ô 8."},
+    {"grade":9,"args":[5,4],"task":"Nối mạch qua cả công tắc ô 6 và cảm biến ô 5.","tip":"Từ nguồn, tìm đường qua ô 5 rồi đến ô 6."}
+  ]
+}

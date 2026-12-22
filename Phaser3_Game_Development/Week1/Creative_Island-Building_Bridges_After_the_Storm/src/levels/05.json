@@ -1,0 +1,16 @@
+{
+  "id": 5, "title": "Gương nước", "subject": "Mĩ thuật", "zone": "Cầu đường", "rule": "mirror", "difficulty": 1,
+  "goal": "Ghép lan can đối xứng qua vạch giữa.",
+  "bonus": "Tạo nhịp lá – sóng lặp trên nửa trái.",
+  "variants": [
+    {"grade":1,"args":[2,0,1],"task":"Ghép 2 cặp họa tiết đối xứng qua vạch giữa.","tip":"Ô ngoài cùng đối diện ô thứ 4."},
+    {"grade":2,"args":[3,0,1,0],"task":"Ghép 3 cặp họa tiết đối xứng qua vạch giữa.","tip":"Ô ngoài cùng đối diện ô thứ 6."},
+    {"grade":3,"args":[4,0,1],"task":"Ghép 4 cặp họa tiết đối xứng qua vạch giữa.","tip":"Ô ngoài cùng đối diện ô thứ 8."},
+    {"grade":4,"args":[4,0,2],"task":"Ghép 4 cặp họa tiết đối xứng qua vạch giữa.","tip":"Bắt đầu từ trái với nhịp lá – hoa rồi soi gương."},
+    {"grade":5,"args":[5,0,1,2],"task":"Ghép 5 cặp họa tiết đối xứng qua vạch giữa.","tip":"Bắt đầu từ trái với nhịp lá – sóng – hoa rồi soi gương."},
+    {"grade":6,"args":[5,1,0,2],"task":"Ghép 5 cặp họa tiết đối xứng qua vạch giữa.","tip":"Bắt đầu từ trái với nhịp sóng – lá – hoa rồi soi gương."},
+    {"grade":7,"args":[6,1,2,0],"task":"Ghép 6 cặp họa tiết đối xứng qua vạch giữa.","tip":"Bắt đầu từ trái với nhịp sóng – hoa – lá rồi soi gương."},
+    {"grade":8,"args":[6,0,1,1],"task":"Ghép 6 cặp họa tiết đối xứng qua vạch giữa.","tip":"Bắt đầu từ trái với nhịp lá – sóng – sóng rồi soi gương."},
+    {"grade":9,"args":[7,0,2,1,2],"task":"Ghép 7 cặp họa tiết đối xứng qua vạch giữa.","tip":"Bắt đầu từ trái với nhịp lá – hoa – sóng – hoa rồi soi gương."}
+  ]
+}

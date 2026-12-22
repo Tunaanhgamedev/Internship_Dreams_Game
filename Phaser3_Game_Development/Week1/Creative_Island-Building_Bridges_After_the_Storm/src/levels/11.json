@@ -1,0 +1,11 @@
+{
+  "id": 11, "title": "Dây trượt", "subject": "Toán", "zone": "Cầu đường", "rule": "zip", "difficulty": 3,
+  "goal": "Đo tháp và cọc rồi cắt dây để đưa giỏ xoài xuống chợ.",
+  "bonus": "Dùng phần dư làm tay vịn.",
+  "variants": [
+    {"grade":6,"args":[3,4,5,2],"task":"Cắt dây nối tháp 3 m với cọc cách chân tháp 4 m.","tip":"Dựng hai hình vuông diện tích 9 và 16 m²."},
+    {"grade":7,"args":[9,12,15,4],"task":"Cắt dây nối tháp 9 m với cọc cách chân tháp 12 m.","tip":"Dựng hai hình vuông diện tích 81 và 144 m²."},
+    {"grade":8,"args":[6,8,10,3],"task":"Cắt dây nối tháp 6 m với cọc cách chân tháp 8 m.","tip":"Dựng hai hình vuông diện tích 36 và 64 m²."},
+    {"grade":9,"args":[8,15,17,5],"task":"Cắt dây nối tháp 8 m với cọc cách chân tháp 15 m.","tip":"Dựng hai hình vuông diện tích 64 và 225 m²."}
+  ]
+}

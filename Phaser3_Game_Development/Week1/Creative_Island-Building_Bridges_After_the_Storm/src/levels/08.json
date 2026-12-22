@@ -1,0 +1,16 @@
+{
+  "id": 8, "title": "Nhường thuyền", "subject": "Tin học", "zone": "Trạm điện", "rule": "sequence", "difficulty": 2,
+  "goal": "Lập lệnh cho thuyền qua rồi trả đường cho xe.",
+  "bonus": "Giữ cầu đóng khi chỉ có xe.",
+  "variants": [
+    {"grade":1,"args":[0],"task":"Cho 1 thuyền qua cùng lúc rồi mở đường xe.","tip":"Chờ cầu trống trước khi nâng cho 1 thuyền."},
+    {"grade":2,"args":[1],"task":"Cho 2 thuyền qua cùng lúc rồi mở đường xe.","tip":"Chờ cầu trống trước khi nâng cho 2 thuyền."},
+    {"grade":3,"args":[2],"task":"Cho 3 thuyền qua cùng lúc rồi mở đường xe.","tip":"Chờ cầu trống trước khi nâng cho 3 thuyền."},
+    {"grade":4,"args":[3],"task":"Cho 4 thuyền qua cùng lúc rồi mở đường xe.","tip":"Chờ cầu trống trước khi nâng cho 4 thuyền."},
+    {"grade":5,"args":[4],"task":"Cho 5 thuyền qua cùng lúc rồi mở đường xe.","tip":"Chờ cầu trống trước khi nâng cho 5 thuyền."},
+    {"grade":6,"args":[5],"task":"Cho 6 thuyền qua cùng lúc rồi mở đường xe.","tip":"Chờ cầu trống trước khi nâng cho 6 thuyền."},
+    {"grade":7,"args":[6],"task":"Cho 7 thuyền qua cùng lúc rồi mở đường xe.","tip":"Chờ cầu trống trước khi nâng cho 7 thuyền."},
+    {"grade":8,"args":[7],"task":"Cho 8 thuyền qua cùng lúc rồi mở đường xe.","tip":"Chờ cầu trống trước khi nâng cho 8 thuyền."},
+    {"grade":9,"args":[8],"task":"Cho 9 thuyền qua cùng lúc rồi mở đường xe.","tip":"Chờ cầu trống trước khi nâng cho 9 thuyền."}
+  ]
+}
