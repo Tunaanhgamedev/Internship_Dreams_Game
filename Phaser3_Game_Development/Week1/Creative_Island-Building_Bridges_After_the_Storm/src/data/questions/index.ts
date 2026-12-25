@@ -63,6 +63,13 @@ const SUBJECT_LOADERS: Record<SubjectId, () => Promise<SubjectBankModule>> = {
   do_meo: () => import('./do_meo/index')
 }
 
+const chunks = import.meta.glob<Question[]>('./buckets/*/*.ts',{import:'default'})
+export async function loadBucket(subject:SubjectId,grade:Grade,diff:DifficultyId){
+  const file='./buckets/'+subject+'/'+(subject==='do_meo'?'all':grade)+'-'+diff+'.ts'
+  const [base,extra]=await Promise.all([preloadSubjectGrade(subject,grade),chunks[file]()])
+  return filterAndValidateQuestions([...base,...extra],subject,grade,diff)
+}
+
 const gradeCache = new Map<string, readonly Question[]>()
 const subjectTotalCache = new Map<SubjectId, number>()
 const inflight = new Map<string, Promise<readonly Question[]>>()
@@ -200,9 +207,9 @@ export function getCachedSubjectTotalCount(subjectId: SubjectId): number | null 
 export async function loadAllSubjectBanksForAudit(): Promise<Record<SubjectId, readonly Question[]>> {
   const entries = await Promise.all(
     SUBJECTS.map(async s => {
-      const mod = await SUBJECT_LOADERS[s.id]()
-      const qs = await mod.loadAll()
-      return [s.id, qs] as const
+      const grades = s.id==='do_meo' ? [1 as Grade] : GRADES
+      const qs = (await Promise.all(grades.flatMap(g=>DIFFICULTIES.map(d=>loadBucket(s.id,g,d.id))))).flat()
+      return [s.id, qs as readonly Question[]] as const
     })
   )
   return Object.fromEntries(entries) as Record<SubjectId, readonly Question[]>
