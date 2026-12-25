@@ -71,7 +71,7 @@ async function main() {
             const [x,y,z]=level.args
             const wire=[[1,4,5,8],[1,2,5,8],[3,4,7,8],[3,6,7,8]].find(path=>level.args.every(cell=>path.includes(cell)))
             const draft={
-              planks:[y,y],pairs:[x/2],post:[x],sign:[0],load:[y],qty:[x],compass:[1],cargo:[z],
+              planks:index===0?[y,y]:index===1?[y,z,2]:[y,z,3,3],pairs:[x/2],post:[x],sign:[0],load:[y],qty:[x],compass:[1],cargo:[z],
               pattern:Array(2*x).fill(0),wire,path:[0,1,2,3,4,9],seq:[0,1,2,3,4,5],sensor:[1],
               left:[1],right:[1],pier:[1],weights:Array.from({length:4},(_,i)=>i+1===y?x:0),
               cut:[z],shop:[0],lampA:[0],lampB:[0],trip:[0,1,1,0]
