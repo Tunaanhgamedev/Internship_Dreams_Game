@@ -41,14 +41,18 @@ export function levels(grade:number):Level[]{
       const span=2+difficulty+Math.floor(i/3)
       const args=[...v.args]
       let task=v.task,tip=v.tip
-      if(i>=group.length)switch(t.id){
+      if(i>=group.length||difficulty>1&&(t.id===1||t.id===2))switch(t.id){
         case 1:{
-          const size=3+Math.floor(i/5)+difficulty
-          args.splice(0,4,size*2,size,size-1,1)
-          task='Ghép đủ '+(size*2)+' vạch để xe qua cầu'+(grade>3?' dài 1 m.':'.')
+          const size=v.args[1]+Math.floor(i/6)+(difficulty===3?3:difficulty-1)
+          // A pair of long planks works only on easy. Hard needs a fourth piece.
+          if(difficulty===1)args.splice(0,4,2*size,size,size-1,1)
+          if(difficulty===2)args.splice(0,4,2*size+1,size,size-1,2)
+          if(difficulty===3)args.splice(0,4,2*size+4,size,size-2,3)
+          task='Ghép đủ '+args[0]+(grade>3?' vạch cho cầu dài 1 m.':' ô để xe sách qua suối.')
+          tip='Thử một tấm mỗi loại rồi kiểm tra phần còn thiếu.'
           break
         }
-        case 2:args[0]=4+2*(block+difficulty);task='Mua đúng '+args[0]+' m gỗ với '+args[0]*args[1]+(grade<3?' xu.':' nghìn.');break
+        case 2:args[0]=v.args[0]+2*(block+difficulty-1);task='Mua đúng '+args[0]+' m gỗ với '+args[0]*args[1]+(grade<3?' xu.':' nghìn.');break
         case 3:{
           const tree=(i+grade)%2
           const opposite=(i+difficulty)%3===0
@@ -242,6 +246,7 @@ export function simulate(l:Level,d:Draft,stage=0){
   switch(id){
     case 1:{
       const {laid,counts}=bridgeSteps(l,d)
+      check((d.planks??[]).every(v=>args.slice(1).includes(v)),'planks','Kho ván đã đổi. Hãy bỏ ván cũ và ghép lại.')
       show('planks','Mặt cầu dài '+laid+' / '+n+' vạch.')
       check(laid>=n,'planks','Còn hở '+(n-laid)+' vạch.','fall')
       check(laid<=n,'planks','Ván vượt bờ '+(laid-n)+' vạch.','bump')
