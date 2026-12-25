@@ -18,6 +18,60 @@ async function main() {
     } = mod
 
     const banks = await loadAllSubjectBanksForAudit()
+    const {levels,filterLevels,nextLevel,simulate}=await server.ssrLoadModule('/src/game.ts')
+    const {allocate,challenges}=await server.ssrLoadModule('/src/challenges.ts')
+    const {bookId,award,profile,emptyBook}=await server.ssrLoadModule('/src/progress.ts')
+    const keys=new Set()
+    let courses=0, draws=0
+    for (const grade of GRADES){
+      const list=levels(grade)
+      let student=profile(0,grade)
+      for(const subject of SUBJECTS)for(const [index,diff] of DIFFICULTIES.entries()){
+        const course=filterLevels(list,subject.name,grade,index+1)
+        const pool=await mod.loadBucket(subject.id,grade,diff.id)
+        const used=new Set()
+        const label=[subject.id,grade,diff.id].join('/')
+        if(course.length!==30||pool.length<100)throw Error('Invalid course '+label)
+        let level=course[0]
+        for(let n=1;n<=30;n++){
+          const key=subject.id+'_lop'+grade+'_'+diff.id+'_man'+n
+          if(!level||level.levelNumber!==n||bookId(level)!==key||keys.has(key)||!Object.isFrozen(level.session))throw Error(key)
+          keys.add(key)
+          const queue=allocate(level,pool,label)
+          const retry=allocate(level,pool,label)
+          const cards=challenges({...level,queue})
+          if(!cards.length||cards.length!==level.questionCount)throw Error('Empty queue '+key)
+          for(const [i,q] of cards.entries()){
+            if(q.subjectId!==subject.id||q.difficulty!==diff.id||
+              (q.grade!==grade&&!(subject.id==='do_meo'&&q.grade==='all'))||
+              retry[i]?.id!==q.id||used.has(q.id)||q.choices.length!==4||
+              q.choices[q.answer]!==q.options[q.correctAnswer])throw Error('Invalid draw '+key+' '+q.id)
+            used.add(q.id)
+            draws++
+          }
+          const [x,y,z]=level.args
+          const wire=[[1,4,5,8],[1,2,5,8],[3,4,7,8],[3,6,7,8]].find(path=>level.args.every(cell=>path.includes(cell)))
+          const draft={
+            planks:[y,y],pairs:[x/2],post:[x],sign:[0],load:[y],qty:[x],compass:[1],cargo:[z],
+            pattern:Array(2*x).fill(0),wire,path:[0,1,2,3,4,9],seq:[0,1,2,3,4,5],sensor:[1],
+            left:[1],right:[1],pier:[1],weights:Array.from({length:4},(_,i)=>i+1===y?x:0),
+            cut:[z],shop:[0],lampA:[0],lampB:[0],trip:[0,1,1,0]
+          }
+          cards.forEach((card,i)=>{draft['question'+i]=[card.answer]})
+          const result=simulate({...level,queue},draft)
+          if(student.books[key]||student.rewards[key])throw Error('Overlapping progress '+key)
+          student=award(student,level,{...emptyBook(),draft},result)
+          if(!student.books[key]?.stars||student.last[grade]!==level.number)throw Error('Missing progress '+key)
+          if(!result.complete)throw Error(key+' '+result.events.at(-1)?.text)
+          if(simulate({...level,queue:[]},draft).complete)throw Error('Missing bank accepted '+key)
+          level=nextLevel(course,level)
+        }
+        if(level!==undefined)throw Error('Unexpected navigation after 30 '+label)
+        courses++
+      }
+    }
+    if(courses!==216||keys.size!==6480)throw Error('Missing courses')
+    console.log({courses,levels:keys.size,draws})
 
     const leakErrors = []
     const schemaErrors = []
