@@ -24,7 +24,7 @@ export const rules = ['Hạ chắn','Bật còi','Chờ trống','Nâng cầu','
 export const flowers = ['Lá','Sóng','Hoa']
 export const stages = ['Chọn tuyến','Dựng cầu','Khai hội']
 export const stageKeys = [
-  ['question0','question1','bank','post','sign','cargo','packs','pairs'],
+  ['question0','question1','question2','question3','bank','post','sign','cargo','packs','pairs'],
   ['pier','a','b','wire','lampA','lampB','master'],
   ['seq','sensor','pattern']
 ]
