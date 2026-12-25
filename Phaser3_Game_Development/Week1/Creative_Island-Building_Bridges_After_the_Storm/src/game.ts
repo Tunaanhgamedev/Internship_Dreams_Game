@@ -1,3 +1,4 @@
+import {expedition,inspect,type Expedition} from './expeditions'
 import {challenges,toDifficultyId,toSubjectId} from './challenges'
 import type {SubjectId,DifficultyId,Grade,Question} from './data/questions'
 type Session=Readonly<{subjectId:SubjectId;grade:Grade;difficulty:DifficultyId;levelNumber:number}>
@@ -6,7 +7,7 @@ export interface LevelDefinition {
   id:number; title:string; subject:string; zone:string; rule:string; difficulty:number
   goal:string; bonus:string; variants:GradeVariant[]
 }
-export type Level = LevelDefinition & GradeVariant & {number:number;levelNumber:number;session:Session|null;offset:number;questionCount:number;queue?:Question[];span:number}
+export type Level = LevelDefinition & GradeVariant & {expedition?:Expedition;number:number;levelNumber:number;session:Session|null;offset:number;questionCount:number;queue?:Question[];span:number}
 export type Draft = Record<string, number[]>
 export type Motion = 'drive'|'fall'|'bump'|'fold'|'zip'|'short'|'sag'|'light'|'boat'|'wave'|'move'|'tilt'|'win'
 export interface SceneEvent { focus:string; text:string; motion?:Motion; fail?:boolean; stage:number; item?:number }
@@ -78,10 +79,16 @@ export function levels(grade:number):Level[]{
         }
         case 9:args[0]=span;task='Bắc cầu '+2*span+' m bằng hai ván '+span+' m. Hai đầu ván cần chỗ tựa.';tip='Kiểm tra mốc '+span+' m.';break
       }
-      result.push({...t,...v,args,task,tip,difficulty,levelNumber,session,offset,questionCount,span,
+      const place=landmarks[(i+10*(difficulty-1))%30]
+      const action=[
+        ['Vá cầu','Dựng lối','Nối bờ'],
+        ['Tìm người','Cứu đoàn thuyền','Giải cứu'],
+        ['Vượt sóng','Thoát lũ','Đua với bão']
+      ][difficulty-1][block]
+      result.push({expedition:festival?undefined:expedition(difficulty,i),...t,...v,args,task,tip,difficulty,levelNumber,session,offset,questionCount,span,
         number:i<group.length?t.id+15*(difficulty-1):10000*difficulty+100*t.id+levelNumber,
-        title:i<group.length?t.title:landmarks[i],zone:festival?t.zone:t.zone+' · '+landmarks[i],
-        goal:festival?t.goal:'Tuyến '+span+' nhịp · '+t.goal})
+        title:festival?t.title:action+' · '+place,zone:festival?t.zone:t.zone+' · '+t.title,
+        goal:festival?t.goal:action+' tại '+place+' · '+span+' nhịp · '+t.goal})
       offset+=questionCount
     }
   }
@@ -225,6 +232,12 @@ export function simulate(l:Level,d:Draft,stage=0){
   for(const [i,card] of cards.entries()){
     const field='question'+i
     if(!check(at(field)===card.answer,field,at(field)<0?'Hãy giải bài '+(i+1)+' trước khi chạy.':card.hint))break
+  }
+  if(l.expedition){
+    const run=inspect(l.expedition,d.expedition??[])
+    if(!check(run.done,'expedition',run.error||'Hoàn thành chặng '+l.title+' trước khi chạy thử.'))
+      return {events,ok:false,key,bonus:false,complete:false}
+    show('expedition',l.title+' thành công!','light')
   }
   switch(id){
     case 1:{

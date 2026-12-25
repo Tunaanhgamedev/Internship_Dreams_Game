@@ -1,3 +1,4 @@
+import {ExpeditionTool} from './ExpeditionTool'
 import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
 import {createRoot} from 'react-dom/client'
 import {
@@ -401,6 +402,7 @@ function App(){
             </div>
           })}
           {!ready&&<p>Đang tải câu hỏi…</p>}
+          {mission.expedition&&<ExpeditionTool e={mission.expedition} moves={d.expedition??[]} change={v=>edit('expedition',v)} focus={focus}/>}
           <Workshop l={mission} d={d} edit={edit} stage={stage} focus={focus} hint={hint} read={readTask} won={book.stars>0}/>
         </fieldset>
         <div className="controls">
