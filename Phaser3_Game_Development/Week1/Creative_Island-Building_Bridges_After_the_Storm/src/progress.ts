@@ -18,6 +18,7 @@ export type Profile = {
   last: Record<number, number>
 }
 export type Save = {
+  courseRevision?: number
   version: 2
   active: number
   profiles: Profile[]
@@ -54,13 +55,23 @@ export function read(): Save {
           delete p.books[key];delete p.rewards[key]
         }
       }
-      return { ...data, melody: !!data.melody }
+      // Older saves refer to different answer positions and route layouts.
+      // Retain stars, unlocked levels and workshop designs.
+      if(data.courseRevision!==1){
+        for(const p of data.profiles)for(const book of Object.values(p.books)){
+          for(const draft of [book.draft,...book.designs.map(s=>s.draft)]){
+            delete draft.expedition
+            for(const key of Object.keys(draft))if(/^question\d+$/.test(key))delete draft[key]
+          }
+        }
+      }
+      return { ...data, courseRevision:1, melody: !!data.melody }
     }
   } catch {
     /* Storage may be disabled in a private browser. */
   }
   return {
-    version: 2,
+    courseRevision:1, version: 2,
     active: 0,
     profiles: [profile()],
     sound: true,
