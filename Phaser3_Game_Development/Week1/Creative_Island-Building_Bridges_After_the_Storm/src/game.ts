@@ -21,6 +21,7 @@ export function nextLevel(filteredLevels:Level[],l:Level){
   const currentLevelIndex=filteredLevels.indexOf(l)
   return currentLevelIndex<0?undefined:filteredLevels[currentLevelIndex+1]
 }
+const subjects=['toan','tieng_viet','tieng_anh','mi_thuat','khoa_hoc_vat_li','dia_li','tin_hoc','do_meo']
 export function levels(grade:number):Level[]{
   if(!Number.isInteger(grade)||grade<1||grade>9)throw Error('Invalid grade')
   const result:Level[]=[]
@@ -89,7 +90,7 @@ export function levels(grade:number):Level[]{
         ['Tìm người','Cứu đoàn thuyền','Giải cứu'],
         ['Vượt sóng','Thoát lũ','Đua với bão']
       ][difficulty-1][block]
-      result.push({expedition:festival?undefined:expedition(difficulty,i),...t,...v,args,task,tip,difficulty,levelNumber,session,offset,questionCount,span,
+      result.push({expedition:session?expedition(difficulty,i,subjects.indexOf(session.subjectId)*9+grade-1):undefined,...t,...v,args,task,tip,difficulty,levelNumber,session,offset,questionCount,span,
         number:i<group.length?t.id+15*(difficulty-1):10000*difficulty+100*t.id+levelNumber,
         title:festival?t.title:action+' · '+place,zone:festival?t.zone:t.zone+' · '+t.title,
         goal:festival?t.goal:action+' tại '+place+' · '+span+' nhịp · '+t.goal})
