@@ -22,17 +22,15 @@ async function main() {
     const {allocate,challenges}=await server.ssrLoadModule('/src/challenges.ts')
     const {bookId,award,profile,emptyBook}=await server.ssrLoadModule('/src/progress.ts')
     const {inspect}=await server.ssrLoadModule('/src/expeditions.ts')
-    const solutions=new Map()
-    function solve(e,moves=[]){
+    // Enumerate every legal win, including detours, waits and alternative plank orders.
+    function* wins(e,moves=[]){
       const state=inspect(e,moves)
       if(state.error)return
-      if(state.done)return moves
+      if(state.done){yield moves;return}
       const actions=e.kind==='repair'?[3,2,1]:e.kind==='rescue'?[0,5,10].map(r=>r+state.pos):[1,2,0]
-      for(const action of actions){
-        const path=solve(e,[...moves,action])
-        if(path)return path
-      }
+      for(const action of actions)yield* wins(e,[...moves,action])
     }
+    let winningPaths=0
     const keys=new Set()
     let courses=0, draws=0
     for (const grade of GRADES){
@@ -41,10 +39,11 @@ async function main() {
       for(const subject of SUBJECTS){
         const boards=new Set(), titles=new Set(), prompts=new Set()
         for(const [index,diff] of DIFFICULTIES.entries()){
+          const paths=new Map()
           const course=filterLevels(list,subject.name,grade,index+1)
           const pool=await mod.loadBucket(subject.id,grade,diff.id)
           for(const q of pool){
-            const prompt=q.question.trim().toLowerCase()
+            const prompt=normalizeQuestionText(q.question)
             if(prompts.has(prompt))throw Error('Repeated prompt '+q.id+' '+prompt)
             prompts.add(prompt)
           }
@@ -81,9 +80,15 @@ async function main() {
             if(boards.has(layout)||titles.has(level.title))throw Error('Duplicate expedition '+key)
             boards.add(layout)
             titles.add(level.title)
-            if(!solutions.has(layout))solutions.set(layout,solve(level.expedition))
-            if(!solutions.get(layout)?.length||simulate({...level,queue},draft).complete)throw Error('Invalid expedition '+key)
-            draft.expedition=solutions.get(layout)
+            if(simulate({...level,queue},draft).complete)throw Error('Missing expedition accepted '+key)
+            for(const moves of wins(level.expedition)){
+              const signature=moves.join(',')
+              if(paths.has(signature))throw Error('Shared win '+paths.get(signature)+' / '+key+' '+signature)
+              paths.set(signature,key)
+              winningPaths++
+              draft.expedition??=moves
+            }
+            if(!draft.expedition)throw Error('Unsolvable expedition '+key)
             const result=simulate({...level,queue},draft)
             if(student.books[key]||student.rewards[key])throw Error('Overlapping progress '+key)
             student=award(student,level,{...emptyBook(),draft},result)
@@ -98,7 +103,7 @@ async function main() {
       }
     }
     if(courses!==216||keys.size!==6480)throw Error('Missing courses')
-    console.log({courses,levels:keys.size,draws})
+    console.log({courses,levels:keys.size,draws,winningPaths})
 
     const leakErrors = []
     const schemaErrors = []
