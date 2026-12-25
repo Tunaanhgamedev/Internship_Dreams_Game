@@ -1,5 +1,5 @@
 import type { Draft, Level, simulate } from './game'
-import { toDifficultyId, toSubjectId } from './challenges'
+import { levels } from './game'
 
 export type Design = { key: string; draft: Draft }
 export interface RecordBook {
@@ -9,6 +9,7 @@ export interface RecordBook {
   designs: Design[]
 }
 export type Profile = {
+  seed?: string
   avatar: number
   grade: number
   books: Record<string, RecordBook>
@@ -26,7 +27,7 @@ export type Save = {
 }
 export const emptyBook = (): RecordBook => ({ draft: {}, stage: 0, stars: 0, designs: [] })
 export const profile = (avatar = 0, grade = 1): Profile => ({
-  avatar,
+  avatar,seed:Math.random().toString(36).slice(2),
   grade,
   books: {},
   decor: Array(6).fill(-1),
@@ -37,7 +38,24 @@ const storageKey = 'dao-sang-che:v2'
 export function read(): Save {
   try {
     const data = JSON.parse(localStorage.getItem(storageKey) ?? 'null') as Save | null
-    if (data?.version === 2 && data.profiles?.[data.active]?.books) return { ...data, melody: !!data.melody }
+    if (data?.version === 2 && data.profiles?.[data.active]?.books) {
+      for(const p of data.profiles){
+        p.seed??=Math.random().toString(36).slice(2)
+        for(const key of Object.keys(p.books)){
+          const old=key.match(/^(.+)_lop([1-9])_(easy|medium|hard)_bai(\d+)$/)
+          if(!old)continue
+          const l=levels(+old[2]).find(l=>l.id===+old[4]&&l.difficulty===['','easy','medium','hard'].indexOf(old[3])&&(l.session?.subjectId===old[1]||l.id===15))
+          if(!l)continue
+          const dest=bookId(l),b=p.books[key]
+          for(const draft of [b.draft,...b.designs.map(x=>x.draft)])for(const k in draft)if(k.startsWith('question'))delete draft[k]
+          if(l.id===15)b.stage=0
+          p.books[dest]??=b
+          if(p.rewards[key])p.rewards[dest]=Math.max(p.rewards[key],p.rewards[dest]??0)
+          delete p.books[key];delete p.rewards[key]
+        }
+      }
+      return { ...data, melody: !!data.melody }
+    }
   } catch {
     /* Storage may be disabled in a private browser. */
   }
@@ -59,7 +77,7 @@ export function write(save: Save) {
   }
 }
 export const bookId = (l: Level) =>
-  `${toSubjectId(l.subject)}_lop${l.grade}_${toDifficultyId(l.difficulty)}_bai${l.id}`
+  `${l.session?.subjectId??"tong_hop"}_lop${l.grade}_${l.session?.difficulty??["","easy","medium","hard"][l.difficulty]}_man${l.levelNumber}`
 export function update(p: Profile, l: Level, book: RecordBook) {
   return { ...p, books: { ...p.books, [bookId(l)]: book }, last: { ...p.last, [l.grade]: l.number } }
 }
@@ -95,11 +113,6 @@ export function stars(p: Profile) {
   return Object.entries(p.books).reduce((total, [id, b]) => total + (id.includes(token) ? b.stars : 0), 0)
 }
 export function restoredIds(p: Profile): number[] {
-  const ids = new Set<number>()
-  for (const key of Object.keys(p.rewards)) {
-    const m = key.match(/_bai(\d+)$/)
-    if (m) ids.add(Number(m[1]))
-  }
-  return Array.from(ids)
+  return [...new Set(levels(p.grade).filter(l=>p.rewards[bookId(l)]).map(l=>l.id))]
 }
 export const classScore = (s: Save) => s.profiles.reduce((n, p) => n + Object.keys(p.rewards).length, 0)

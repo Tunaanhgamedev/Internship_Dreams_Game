@@ -13,14 +13,14 @@ import {Avatar,animalNames,Logo,Rating,Storybook} from './Art'
 import {music,speak,tone} from './audio'
 import {createWorld,type WorldProps} from './world'
 import {bookId,award,classScore,emptyBook,furniture,profile,read,restoredIds,stars,update,wallet,write,type Profile,type RecordBook} from './progress'
-import {fraction,levels,simulate,stageKeys,stages,type Draft,type Level,type SceneEvent} from './game'
+import {fraction,levels,filterLevels,nextLevel,simulate,stageKeys,stages,type Draft,type Level,type SceneEvent} from './game'
 import {Workshop,hints,extra} from './Workshop'
 
 const icons:Record<string,typeof Star>={'Toán':Calculator,'Tiếng Việt':BookOpen,'Tiếng Anh':Languages,'Mĩ thuật':Palette,'Khoa học':Zap,'Địa lí':Compass,'Tin học':Cpu,'Đố mẹo':Puzzle,'Tổng hợp':Boxes}
 const pad=(n:number)=>String(n).padStart(2,'0')
 const groupOf=(l:Level)=>l.subject==='Vật lí'?'Khoa học':l.subject
-import {ranks as difficulty,challenges,toSubjectId,toDifficultyId,advanceChallengeRound} from './challenges'
-import {getCachedSubjectTotalCount,getFilteredCachedQuestions,preloadSubjectGrade,preloadWholeSubject,subscribeQuestionBank,type Grade} from './data/questions'
+import {ranks as difficulty,challenges,toSubjectId,toDifficultyId,allocate,accepts} from './challenges'
+import {loadBucket,type Grade,type Question} from './data/questions'
 type Page='home'|'topics'|'map'|'game'|'island'|'class'|'journal'
 type Popup='settings'|'profile'|'reset'|'won'|'preview'|'help'|null
 function Modal({children,title,onClose}:{children:ReactNode;title:string;onClose:()=>void}){
@@ -77,8 +77,23 @@ function App(){
   const [toast,say]=useState('')
   const p=save.profiles[save.active]
   const list=useMemo(()=>levels(p.grade),[p.grade])
-  const filteredLevels=useMemo(()=>list.filter(v=>v.difficulty===rank&&groupOf(v)===filter),[list,rank,filter])
-  const mission=list.find(v=>v.number===selected)??filteredLevels[0]??list[0]
+  const filteredLevels=useMemo(()=>filterLevels(list,filter,p.grade,rank),[list,rank,filter])
+  const activeLevelData=filteredLevels.find(v=>v.number===selected)??filteredLevels[0]
+  const [bank,setBank]=useState<{key:string;pool:Question[]}>()
+  const bankKey=[save.active,filter,p.grade,rank].join('/')
+  const active=page==='game'||page==='map'
+  useEffect(()=>{
+    let cancelled=false
+    setBank(undefined)
+    if(active&&filter!=='Tổng hợp'){
+      void loadBucket(toSubjectId(filter),p.grade as Grade,toDifficultyId(rank)).then(pool=>{
+        if(!cancelled)setBank({key:bankKey,pool})
+      }).catch(error=>{if(!cancelled){console.error(error);say('Không tải được câu hỏi. Hãy mở lại môn học.')}})
+    }
+    return ()=>{cancelled=true}
+  },[active,bankKey])
+  const pool=active&&bank?.key===bankKey?bank.pool:undefined
+  const mission=useMemo(()=>({...activeLevelData,queue:pool?allocate(activeLevelData,pool,p.seed+bankKey):[]}),[activeLevelData,pool,p.seed,bankKey])
   const book=p.books[bookId(mission)]??emptyBook()
   const {draft:d,stage}=book
   const isGame=page==='game',home=page==='home'
@@ -87,43 +102,25 @@ function App(){
   const change=(next:Profile)=>setSave(s=>({...s,profiles:s.profiles.map((v,i)=>i===s.active?next:v)}))
   const event=running?.events[running.index]??feedback
   const action=event?.fail?'bad':event?'good':''
-  const ongoing=p.last[p.grade]
+  const ongoing=list.find(l=>l.number===p.last[p.grade])
   const total=classScore(save)
   const sound=save.sound
   const subject=(name:string)=>name==='Khoa học'?'Khoa học & Vật lí':name
   const items=filteredLevels
   const getStars=(l:Level)=>p.books[bookId(l)]?.stars??0
   const locked=(l:Level)=>{
-    const sameGroup=list.filter(v=>v.difficulty===l.difficulty&&groupOf(v)===groupOf(l))
-    const idx=sameGroup.findIndex(v=>v.number===l.number)
-    return idx>0&&!getStars(sameGroup[idx-1])
+    const index=filteredLevels.indexOf(l)
+    return index<0||index>0&&!getStars(filteredLevels[index-1])&&!getStars(l)
   }
-  const currentLevelIndex=filteredLevels.findIndex(v=>v.number===mission.number)
-  const nextInDifficulty=currentLevelIndex>=0?filteredLevels[currentLevelIndex+1]:undefined
-  const nextDifficultyLevel=useMemo(()=>{
-    if(nextInDifficulty)return undefined
-    for(let nextRank=rank+1;nextRank<=3;nextRank++){
-      const nextBucket=list.filter(v=>v.difficulty===nextRank&&groupOf(v)===filter)
-      if(nextBucket.length>0)return nextBucket[0]
-    }
-    return undefined
-  },[nextInDifficulty,rank,list,filter])
-  const [bankVersion,setBankVersion]=useState(0)
-  useEffect(()=>subscribeQuestionBank(()=>setBankVersion(v=>v+1)),[])
-  const activeSubjectId=toSubjectId(filter)
-  const missionSubjectId=toSubjectId(mission.subject)
-  const clampedGrade=Math.min(9,Math.max(1,p.grade)) as Grade
+  const currentLevelIndex=filteredLevels.indexOf(activeLevelData)
+  const next=nextLevel(filteredLevels,activeLevelData)
+  const missionChallenges=useMemo(()=>challenges(mission),[mission])
+  const ready=missionChallenges.length===mission.questionCount
   useEffect(()=>{
-    void preloadSubjectGrade(activeSubjectId,clampedGrade)
-    void preloadWholeSubject(activeSubjectId)
-    if(missionSubjectId!==activeSubjectId){
-      void preloadSubjectGrade(missionSubjectId,clampedGrade)
+    if(page==='map'&&selected===activeLevelData.number){
+      document.querySelector('[data-current-level]')?.scrollIntoView({block:'nearest'})
     }
-  },[activeSubjectId,missionSubjectId,clampedGrade])
-  const next=nextInDifficulty??nextDifficultyLevel
-  const missionChallenges=useMemo(()=>challenges(mission),[mission,bankVersion])
-  const subjectTotalQuestions=useMemo(()=>getCachedSubjectTotalCount(activeSubjectId),[activeSubjectId,bankVersion])
-  const bucketQuestionCount=useMemo(()=>getFilteredCachedQuestions(activeSubjectId,clampedGrade,toDifficultyId(rank)).questions.length,[activeSubjectId,clampedGrade,rank,bankVersion])
+  },[page,selected,activeLevelData])
   const focus=event?.focus
   const playSound=(...notes:number[])=>{if(sound)tone(notes)}
   useEffect(()=>{setLocal(write(save))},[save])
@@ -157,6 +154,7 @@ function App(){
     run(undefined);report(undefined);window.speechSynthesis?.cancel()
   }
   function go(to:Page){
+    if(to==='topics'||to==='home'){select(-1);setBank(undefined)}
     stop();setPage(to);setPopup(null);history([]);setHint(0);say('');expand(false);setMoving(undefined)
     music(sound&&melody)
     playSound(523,659)
@@ -167,15 +165,9 @@ function App(){
       say('Không tìm thấy dữ liệu màn tiếp theo. Vui lòng chọn màn trong danh sách.')
       return
     }
-    const targetSubject=toSubjectId(l.subject)
-    const targetGrade=Math.min(9,Math.max(1,l.grade)) as Grade
+    if(l.grade!==p.grade)return
+    if(isGame&&(groupOf(l)!==filter||l.difficulty!==rank))return
     setRank(l.difficulty);select(l.number);setFilter(groupOf(l))
-    void preloadSubjectGrade(targetSubject,targetGrade).then(()=>{
-      const qs=challenges(l)
-      if(!qs.length){
-        console.error('[start] Màn chơi không có câu hỏi hợp lệ trong ngân hàng dữ liệu.',{subject:l.subject,grade:l.grade,difficulty:l.difficulty,levelNumber:l.number})
-      }
-    })
     const b=p.books[bookId(l)]??emptyBook()
     const nextBook=design?{...b,draft:design,stage:l.id===15?2:0}:b
     change(update(p,l,nextBook))
@@ -208,10 +200,13 @@ function App(){
     }
     editBook({...book,draft:{...d,[k]:v}})
   }
+  function returnToModes(){
+    select(-1)
+    go('map')
+  }
   function reset(){
     stop();setPopup(null);setHint(0);history([])
-    advanceChallengeRound(mission)
-    setBankVersion(v=>v+1)
+
     change(update(p,mission,{...book,draft:{},stage:0}))
   }
   function clear(){
@@ -224,6 +219,7 @@ function App(){
     stop();history(a=>a.slice(0,-1));change(update(p,mission,b))
   }
   function advance(auto:boolean){
+    if(!ready){say('Chưa tải đủ câu hỏi của màn này.');return}
     if(!running){
       expand(false);setHint(0);report(undefined);window.speechSynthesis?.cancel()
       const result=simulate(mission,d,stage)
@@ -344,7 +340,7 @@ function App(){
             <button className="teal" onClick={()=>enter('map','Tổng hợp')}><Boxes/>Tổng hợp</button>
             <button className="purple" onClick={()=>enter('map','Đố mẹo')}><Puzzle/>Đố mẹo</button>
           </div>
-          {ongoing&&<button className="resume" onClick={()=>start(list.find(l=>l.number===ongoing)??list[0])}><Play fill="currentColor"/>Tiếp tục · {list.find(l=>l.number===ongoing)?.title}</button>}
+          {ongoing&&<button className="resume" onClick={()=>start(ongoing)}><Play fill="currentColor"/>Tiếp tục · {ongoing.title}</button>}
         </div>
       </section>
       <nav className="shortcuts">
@@ -353,9 +349,9 @@ function App(){
         <button onClick={()=>go('class')}><span><Users/></span>Công trình lớp</button>
       </nav>
     </>}
-    {(page==='topics'||page==='map'||page==='journal')&&<div className="overlay">
-      <div className="panel">
-        <div className="bar"><h2>{page==='topics'?'Em thích môn nào?':page==='journal'?'Thiết kế của em':(filter==='Tổng hợp'?'Tổng hợp trên đảo':`${subject(filter)}${subjectTotalQuestions!==null?` · ${subjectTotalQuestions} câu hỏi`:''}`)}</h2>
+    {(page==='topics'||page==='map'||page==='journal')&&<div className="overlay" style={page==='map'?{gridTemplateRows:'minmax(0,1fr)'}:undefined}>
+      <div className="panel" key={page+filter+p.grade+rank}>
+        <div className="bar"><h2>{page==='topics'?'Em thích môn nào?':page==='journal'?'Thiết kế của em':(filter==='Tổng hợp'?'Tổng hợp trên đảo':`${subject(filter)} · 90 màn`)}</h2>
           {page!=='topics'&&<button className="grade" onClick={()=>showProfile(page)}>Lớp {p.grade}<ChevronDown/></button>}</div>
         {page==='topics'&&<div className="topics">
           {subjectNames.map((s,i)=>{
@@ -365,15 +361,15 @@ function App(){
           })}
         </div>}
         {page==='map'&&<div className="missions" key={filter+p.grade+rank}>
-          <div className="row ranks">{[1,2,3].map(r=><button key={r} aria-pressed={rank===r} onClick={()=>setRank(r)}>{difficulty[r]}</button>)}</div>
+          <div className="row ranks">{[1,2,3].map(r=><button key={r} aria-pressed={rank===r} onClick={()=>{select(-1);setRank(r)}}>{difficulty[r]}</button>)}</div>
           <h3>{subject(filter)} · Lớp {p.grade} · {difficulty[rank]}</h3>
-          <p>{filter==='Tổng hợp'?'Hoàn thành công trình tổng hợp.':filter==='Đố mẹo'?`Mức ${difficulty[rank]} dùng chung Lớp 1–9 hiện có ${bucketQuestionCount} câu hỏi${subjectTotalQuestions!==null?` (tổng ${subjectTotalQuestions} câu Đố mẹo)`:''}.`:`Lớp ${p.grade} mức ${difficulty[rank]} có ${bucketQuestionCount} câu hỏi${subjectTotalQuestions!==null?` (tổng ${subjectTotalQuestions} câu cho cả Lớp 1–9)`:''}.`}</p>
+          <p>{filter==='Tổng hợp'?'Hoàn thành công trình tổng hợp.':'30 màn/chế độ · '+(pool?pool.length+' câu hỏi':'Đang tải câu hỏi…')}</p>
           {items.map((l,idx)=>{
             const closed=locked(l)
-            const qCount=challenges(l).length
-            return <button className="mission" key={l.number} disabled={closed} onClick={()=>{select(l.number);setPopup('preview')}}>
-              <span className="number">{closed?<LockKeyhole/>:pad(idx+1)}</span><span><b>{l.title}</b><small>{l.zone} · {difficulty[l.difficulty]} · {qCount} câu hỏi</small></span>
-              <Rating value={getStars(l)}/><ChevronRight/></button>
+            const qCount=l.questionCount
+            return <button className="mission" data-current-level={l===activeLevelData?'yes':undefined} key={l.number} disabled={closed} onClick={()=>{select(l.number);setPopup('preview')}}>
+              <span className="number">{pad(idx+1)}</span><span><b>{l.title}</b><small>{l.zone} · {difficulty[l.difficulty]} · {qCount} câu hỏi</small></span>
+              {closed?<LockKeyhole/>:<Rating value={getStars(l)}/>}<ChevronRight/></button>
           })}
           {items.length>1&&<p>Đạt 1 sao để mở nhiệm vụ kế tiếp trong môn.</p>}
         </div>}
@@ -393,7 +389,7 @@ function App(){
         {mission.id===15&&<div className="row steps">{stages.map((s,i)=><button key={s} disabled={!!running||i>stage} aria-pressed={stage===i} onClick={()=>editBook({...book,stage:i})}>{i+1}. {s}</button>)}</div>}
         </div>
         <fieldset disabled={!!running} className="tools" key={mission.number+'-'+stage}>
-          {stage===0&&missionChallenges.map((card,i)=>{
+          {stage===0&&missionChallenges.filter(q=>accepts(mission,q)).map((card,i)=>{
             const field='question'+i
             return <div key={field} data-tool={field} className={'tool challenge '+(focus===field?'focus':'')}>
               <div className="label"><b>Câu hỏi · {i+1}/{missionChallenges.length}</b>
@@ -404,6 +400,7 @@ function App(){
               {hint>0&&<p>{card.hint}</p>}
             </div>
           })}
+          {!ready&&<p>Đang tải câu hỏi…</p>}
           <Workshop l={mission} d={d} edit={edit} stage={stage} focus={focus} hint={hint} read={readTask} won={book.stars>0}/>
         </fieldset>
         <div className="controls">
@@ -451,7 +448,7 @@ function App(){
       </div>}
       {gradePicker?<><h3>Em đang học lớp mấy?</h3>
       <div className="gradegrid">{grades.map(g=><button key={g} aria-pressed={grade===g} onClick={()=>chooseProfile(g)}>Lớp {g}</button>)}</div>
-      <p>Mỗi môn có 108 câu hỏi chia đều cho 9 lớp (12 câu/lớp: 4 Dễ, 4 Trung bình, 4 Khó).</p></>:
+      <p>{filter==='Tổng hợp'?'Lễ hội nối đảo':'Mỗi lớp có 90 màn, mỗi mức có 30 màn.'}</p></>:
       <button className="primary full" onClick={()=>chooseProfile()}>Chọn bạn <ArrowRight/></button>}
     </Modal>}
     {popup==='settings'&&<Modal title="Cài đặt" onClose={()=>setPopup(null)}>
@@ -480,14 +477,15 @@ function App(){
       <p>Gỡ toàn bộ thiết kế đang làm. Sao và các bản đã thắng vẫn được giữ.</p>
       <div className="row"><button onClick={()=>setPopup(null)}>Giữ lại</button><button className="primary" onClick={reset}>Đặt lại</button></div>
     </Modal>}
-    {popup==='won'&&<Modal title={book.stars===3?'Kỹ sư tài ba!':'Hoàn thành!'} onClose={()=>{stop();setPopup(null)}}>
+    {popup==='won'&&<Modal title={mission.levelNumber===30?'Hoàn thành mức '+difficulty[rank]+'!':book.stars===3?'Kỹ sư tài ba!':'Hoàn thành!'} onClose={()=>{stop();setPopup(null)}}>
       <div className="victory"><Rating value={book.stars}/><h3>{event?.text}</h3>
         {prize&&<b>{prize}</b>}
         {book.stars<3&&<p>{book.stars===1?'Sao thứ hai • '+extra(mission):'Thử một thiết kế khác để nhận sao thứ ba.'}</p>}
       </div>
+      {mission.levelNumber===30&&<p>Chúc mừng em đã hoàn thành 30 màn {subject(filter)} lớp {p.grade}!</p>}
       {bookContent(book,mission)}
       <div className="row"><button onClick={()=>{stop();setPopup(null)}}><Redo2/>Cải tiến</button>
-        <button className="primary" onClick={()=>next?start(next):go('map')}>{nextInDifficulty?'Màn tiếp':nextDifficultyLevel?('Lên mức '+difficulty[nextDifficultyLevel.difficulty]):'Danh sách màn'}<ChevronRight/></button></div>
+        <button className="primary" onClick={()=>next?start(next):returnToModes()}>{next?'Màn tiếp theo':'Chọn chế độ'}<ChevronRight/></button></div>
     </Modal>}
     {(!local||toast)&&<div className="toast" role="status">{toast||'Bộ nhớ bị khóa. Tiến trình chỉ giữ trong lần chơi này.'}</div>}
   </main>

@@ -1,21 +1,91 @@
-import {challenges,episodes} from './challenges'
+import {challenges,toDifficultyId,toSubjectId} from './challenges'
+import type {SubjectId,DifficultyId,Grade,Question} from './data/questions'
+type Session=Readonly<{subjectId:SubjectId;grade:Grade;difficulty:DifficultyId;levelNumber:number}>
 export interface GradeVariant { grade:number; args:number[]; task:string; tip:string }
 export interface LevelDefinition {
   id:number; title:string; subject:string; zone:string; rule:string; difficulty:number
   goal:string; bonus:string; variants:GradeVariant[]
 }
-export type Level = LevelDefinition & GradeVariant & {number:number}
+export type Level = LevelDefinition & GradeVariant & {number:number;levelNumber:number;session:Session|null;offset:number;questionCount:number;queue?:Question[];span:number}
 export type Draft = Record<string, number[]>
 export type Motion = 'drive'|'fall'|'bump'|'fold'|'zip'|'short'|'sag'|'light'|'boat'|'wave'|'move'|'tilt'|'win'
 export interface SceneEvent { focus:string; text:string; motion?:Motion; fail?:boolean; stage:number; item?:number }
 const templates = Object.values(import.meta.glob<LevelDefinition>('./levels/*.json', {eager:true, import:'default'})).sort((a,b)=>a.id-b.id)
-// Geometry and rules share the template id. Progress uses the stable episode number.
-export const definitions=[1,2,3].flatMap(difficulty=>templates.map(l=>({
-  ...l, difficulty, number:l.id+15*(difficulty-1),
-  title:difficulty===1?l.title:episodes[l.id-1][difficulty-2]
-})))
-export function levels(grade:number):Level[] {
-  return definitions.flatMap(l=>l.variants.filter(v=>v.grade===grade).map(v=>({...l,...v})))
+const landmarks='Bến Tre|Suối Mơ|Đồi Sim|Vịnh Ngọc|Bãi Cát|Rừng Dừa|Đảo Én|Làng Chài|Hồ Sen|Mũi Gió|Bến Cá|Suối Đá|Đồi Thông|Vịnh San Hô|Bãi Sao|Rừng Trúc|Đảo Sóc|Làng Gốm|Hồ Mây|Mũi Sóng|Bến Tàu|Suối Bạc|Đồi Nắng|Vịnh Trăng|Bãi Dài|Rừng Xanh|Đảo Chim|Làng Hoa|Hồ Ngọc|Hải Đăng'.split('|')
+export function filterLevels(list:Level[],name:string,grade:number,rank:number){
+  const subject=name==='Tổng hợp'?null:toSubjectId(name)
+  return list.filter(l=>l.grade===grade&&l.difficulty===rank&&(subject===null?l.id===15:l.session?.subjectId===subject))
+}
+export function nextLevel(filteredLevels:Level[],l:Level){
+  const currentLevelIndex=filteredLevels.indexOf(l)
+  return currentLevelIndex<0?undefined:filteredLevels[currentLevelIndex+1]
+}
+export function levels(grade:number):Level[]{
+  if(!Number.isInteger(grade)||grade<1||grade>9)throw Error('Invalid grade')
+  const result:Level[]=[]
+  const groups=new Map<string,LevelDefinition[]>()
+  for(const t of templates){
+    if(!t.variants.some(v=>v.grade===grade))continue
+    const name=t.subject==='Vật lí'?'Khoa học':t.subject
+    groups.set(name,[...groups.get(name)??[],t])
+  }
+  for(const [name,group] of groups)for(const difficulty of [1,2,3]){
+    const festival=name==='Tổng hợp'
+    let offset=0
+    for(let i=0;i<(festival?1:30);i++){
+      const t=group[i%group.length],v=t.variants.find(v=>v.grade===grade)!
+      const levelNumber=i+1,block=Math.floor(i/10)
+      const questionCount=festival?0:difficulty===3?(i<20?3:4):difficulty+block
+      const session=festival?null:Object.freeze({subjectId:toSubjectId(name),grade:grade as Grade,difficulty:toDifficultyId(difficulty),levelNumber})
+      const span=2+difficulty+Math.floor(i/3)
+      const args=[...v.args]
+      let task=v.task,tip=v.tip
+      if(i>=group.length)switch(t.id){
+        case 1:{
+          const size=3+Math.floor(i/5)+difficulty
+          args.splice(0,4,size*2,size,size-1,1)
+          task='Ghép đủ '+(size*2)+' vạch để xe qua cầu'+(grade>3?' dài 1 m.':'.')
+          break
+        }
+        case 2:args[0]=4+2*(block+difficulty);task='Mua đúng '+args[0]+' m gỗ với '+args[0]*args[1]+(grade<3?' xu.':' nghìn.');break
+        case 3:{
+          const tree=(i+grade)%2
+          const opposite=(i+difficulty)%3===0
+          args.splice(0,args.length,opposite?1-tree:tree,tree)
+          task='Đặt trụ ở bờ '+(opposite?'đối diện bờ có cây':'có cây')+', đặt biển trước dốc.'
+          tip='Cây ở bờ '+(tree?'phải.':'trái.')
+          break
+        }
+        case 4:args[0]=1+(i+grade)%9;args[1]=i%2;args[2]=Math.floor(i/2)%2
+          task='Move '+args[0]+' '+(args[1]?'long':'short')+' plank'+(args[0]>1?'s':'')+' to the '+(args[2]?'east':'west')+' bank.'
+          tip=args[2]?'East là bên phải.':'West là bên trái.';break
+        case 5:args[0]=Math.min(8,args[0]+block);task='Tạo '+args[0]+' cặp đối xứng qua trục giữa.';tip='So sánh hai ô cách trục bằng nhau.';break
+        case 6:{
+          const route=[[1,4],[3,4],[4,5],[4,7],[1,5],[3,7]][(i+difficulty)%6]
+          args.splice(0,args.length,...route.slice(0,grade>5?2:1))
+          task='Nối dây qua công tắc ô '+(args[0]+1)+(args[1]?' và cảm biến ô '+(args[1]+1):'')+' đến đèn.'
+          tip='Đếm ô từ trái sang phải, bắt đầu ở ô pin.'
+          break
+        }
+        case 7:args[0]+=block;task='Nối hai kho khi nước lên '+args[0]+' m, tối đa 8 ô.';tip='Chọn ô cao hơn '+args[0]+' m.';break
+        case 10:args[0]+=2*block;task='Cân kiện '+args[0]+' kg cách trục '+args[1]+' ô.';tip='Thử bao có khối lượng bằng một nửa ở xa gấp đôi.';break
+        case 11:{
+          const scale=1+block+difficulty
+          args.splice(0,4,3*scale,4*scale,5*scale,3)
+          task='Cắt dây nối tháp '+args[0]+' m với cọc cách chân tháp '+args[1]+' m.'
+          tip='Hai cạnh vuông dài '+args[0]+' m và '+args[1]+' m.'
+          break
+        }
+        case 9:args[0]=span;task='Bắc cầu '+2*span+' m bằng hai ván '+span+' m. Hai đầu ván cần chỗ tựa.';tip='Kiểm tra mốc '+span+' m.';break
+      }
+      result.push({...t,...v,args,task,tip,difficulty,levelNumber,session,offset,questionCount,span,
+        number:i<group.length?t.id+15*(difficulty-1):10000*difficulty+100*t.id+levelNumber,
+        title:i<group.length?t.title:landmarks[i],zone:festival?t.zone:t.zone+' · '+landmarks[i],
+        goal:festival?t.goal:'Tuyến '+span+' nhịp · '+t.goal})
+      offset+=questionCount
+    }
+  }
+  return result
 }
 export const sum = (a:number[]=[])=>a.reduce((s,v)=>s+v,0)
 export const pick = (d:Draft,k:string,fallback=-1)=>d[k]?.[0]??fallback
@@ -147,7 +217,12 @@ export function simulate(l:Level,d:Draft,stage=0){
     key=seq.join('')
   }
 
-  for(const [i,card] of challenges(l).entries()){
+  const cards=challenges(l)
+  if(cards.length!==l.questionCount){
+    check(false,'question0','Chưa đủ câu hỏi đúng môn. Hãy mở lại màn.')
+    return {events,ok:false,key,bonus:false,complete:false}
+  }
+  for(const [i,card] of cards.entries()){
     const field='question'+i
     if(!check(at(field)===card.answer,field,at(field)<0?'Hãy giải bài '+(i+1)+' trước khi chạy.':card.hint))break
   }

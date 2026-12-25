@@ -1,33 +1,6 @@
-import { levels, type Level } from './game'
-import {
-  getFilteredCachedQuestions,
-  type DifficultyId,
-  type Grade,
-  type Question,
-  type SubjectId
-} from './data/questions'
-
-export const ranks = ['', 'Dễ', 'Trung bình', 'Khó']
-export const episodes = [
-  ['Xe sách tăng ca', 'Thư viện lưu động'],
-  ['Kho dự phòng', 'Đấu thầu gỗ'],
-  ['Đội cắm biển', 'Mật thư công trường'],
-  ['Express delivery', 'The last shipment'],
-  ['Viền sóng', 'Mật mã hoa văn'],
-  ['Đèn bến tàu', 'Nguồn dự phòng'],
-  ['Đường ven đồi', 'Bản đồ cứu trợ'],
-  ['Trạm kiểm soát', 'Điều phối giờ cao điểm'],
-  ['Neo cứu hộ', 'Bí ẩn phao nổi'],
-  ['Cân hàng', 'Đòn bẩy kép'],
-  ['Tháp đôi', 'Dây vượt thung lũng'],
-  ['Ngày giảm giá', 'Lợi nhuận ròng'],
-  ['Đèn hai bến', 'Trạm điện đêm'],
-  ['Chuyển hàng cứu trợ', 'Tối ưu số chuyến'],
-  ['Đêm hoa đăng', 'Đại hội kỹ sư']
-]
-
-export type Puzzle = { question: string; choices: string[]; answer: number; hint: string }
-
+import type {Level} from './game'
+import {matchesSubjectGradeDifficulty, type Grade, type Question, type SubjectId, type DifficultyId} from './data/questions'
+export const ranks=['','Dễ','Trung bình','Khó']
 export function toSubjectId(subjectName: string): SubjectId {
   switch (subjectName) {
     case 'Toán':
@@ -49,7 +22,7 @@ export function toSubjectId(subjectName: string): SubjectId {
     case 'Đố mẹo':
       return 'do_meo'
     default:
-      return 'toan'
+      throw new Error('Unknown subject: '+subjectName)
   }
 }
 
@@ -57,14 +30,6 @@ export function toDifficultyId(difficulty: number): DifficultyId {
   return difficulty === 3 ? 'hard' : difficulty === 2 ? 'medium' : 'easy'
 }
 
-// Per-level attempt counter so replaying/resetting draws the next unseen slice from the 100+ pool,
-// while staying deterministic between Workshop rendering and simulate() during an active attempt.
-const levelRoundMap = new Map<string, number>()
-
-export function advanceChallengeRound(l: Level): void {
-  const key = `${toSubjectId(l.subject)}_L${l.grade}_D${l.difficulty}_N${l.number}`
-  levelRoundMap.set(key, (levelRoundMap.get(key) ?? 0) + 1)
-}
 
 function seededShuffle<T>(items: readonly T[], seedKey: string): T[] {
   const arr = items.slice()
@@ -86,70 +51,25 @@ function seededShuffle<T>(items: readonly T[], seedKey: string): T[] {
   return arr
 }
 
-function getBucketSlotInfo(l: Level): { slotIndex: number; totalSlots: number } {
-  const targetSubject = toSubjectId(l.subject)
-  const sameBucket = levels(l.grade).filter(
-    v => v.difficulty === l.difficulty && toSubjectId(v.subject) === targetSubject
-  )
-  const idx = sameBucket.findIndex(v => v.number === l.number)
-  return {
-    slotIndex: idx >= 0 ? idx : 0,
-    totalSlots: Math.max(1, sameBucket.length)
+
+export function accepts(l:Level,q:Question){
+  const s=l.session
+  if(!s||!matchesSubjectGradeDifficulty(q,s.subjectId,s.grade,s.difficulty)){
+    console.error('[questions] Rejected out-of-session question',q.id,q.subjectId,s)
+    return false
   }
+  return true
 }
-
-/**
- * Pulls verified, non-duplicate questions strictly matching [subjectId, grade, difficulty]
- * (with shared-grade support ONLY for `do_meo`) from the lazy-loaded per-subject bank.
- */
-export function challenges(l: Level): Puzzle[] {
-  const subjectId = toSubjectId(l.subject)
-  const grade = Math.min(9, Math.max(1, l.grade)) as Grade
-  const diffId = toDifficultyId(l.difficulty)
-
-  const { ready, questions: bucketPool } = getFilteredCachedQuestions(subjectId, grade, diffId)
-  if (!ready) {
-    // Bank chunk is currently lazy-loading in the background; UI will re-render once cached.
-    return []
-  }
-
-  if (bucketPool.length === 0) {
-    console.error(
-      `[challenges] Thiếu dữ liệu câu hỏi cho tổ hợp [${subjectId}, lớp ${grade}, ${diffId}] (level ${l.number}).`
-    )
-    return []
-  }
-
-  const { slotIndex, totalSlots } = getBucketSlotInfo(l)
-  const roundKey = `${subjectId}_L${grade}_D${diffId}_N${l.number}`
-  const round = levelRoundMap.get(roundKey) ?? 0
-
-  // Deterministic Fisher-Yates deck over the entire bucketPool (e.g. 100+ questions)
-  const ordered = seededShuffle(bucketPool, `${subjectId}_lop${grade}_${diffId}_deck`)
-
-  // Each level attempt takes a clean window of 2–4 questions without overlapping sibling levels
-  const perLevelCount = Math.min(
-    bucketPool.length,
-    totalSlots === 1 ? Math.min(4, bucketPool.length) : Math.max(1, Math.min(2, Math.floor(bucketPool.length / totalSlots)))
-  )
-
-  const offset = (slotIndex * perLevelCount + round * totalSlots * perLevelCount) % ordered.length
-  const selected: Question[] = []
-  for (let i = 0; i < perLevelCount; i++) {
-    selected.push(ordered[(offset + i) % ordered.length])
-  }
-
-  return selected.map((q, idx) => {
-    const indexedOpts = q.options.map((text, optIdx) => ({
-      text,
-      isCorrect: optIdx === q.correctAnswer
-    }))
-    const shuffledOpts = seededShuffle(indexedOpts, `${q.id}_r${round}_${idx}`)
-    return {
-      question: q.question,
-      choices: shuffledOpts.map(o => o.text),
-      answer: shuffledOpts.findIndex(o => o.isCorrect),
-      hint: q.explanation
-    }
+export function allocate(l:Level,pool:readonly Question[],seed:string){
+  if(!l.session)return []
+  const valid=pool.filter(q=>accepts(l,q))
+  const deck=seededShuffle(valid,seed)
+  if(deck.length<l.offset+l.questionCount)return []
+  return deck.slice(l.offset,l.offset+l.questionCount)
+}
+export function challenges(l:Level){
+  return (l.queue??[]).filter(q=>accepts(l,q)).map(q=>{
+    const opts=seededShuffle(q.options,q.id)
+    return {...q,choices:opts,answer:opts.indexOf(q.options[q.correctAnswer]),hint:q.explanation}
   })
 }
