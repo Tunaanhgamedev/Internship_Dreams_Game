@@ -63,7 +63,21 @@ export function accepts(l:Level,q:Question){
 export function allocate(l:Level,pool:readonly Question[],seed:string){
   if(!l.session)return []
   const valid=pool.filter(q=>accepts(l,q))
-  const deck=seededShuffle(valid,seed)
+  // Deal one card per practice group before repeating a group. Keep the same
+  // order for every level in the course, including retries and saved games.
+  const groups=new Map<string,Question[]>()
+  for(const q of seededShuffle(valid,seed)){
+    const key=q.lessonId??q.id
+    if(!groups.has(key))groups.set(key,[])
+    groups.get(key)!.push(q)
+  }
+  const deck:Question[]=[]
+  while(groups.size){
+    for(const [key,group] of groups){
+      deck.push(group.pop()!)
+      if(!group.length)groups.delete(key)
+    }
+  }
   if(deck.length<l.offset+l.questionCount)return []
   return deck.slice(l.offset,l.offset+l.questionCount)
 }
