@@ -57,6 +57,7 @@ Follow these rules strictly for every `git commit` in this repository.
 - **Riêng môn `do_meo`**: Được phép gộp chung Lớp 1–9 (`grade: 'all'`), chia theo 3 độ khó (`>= 100` câu duy nhất/độ khó), nhưng **khóa cứng `q.subjectId === 'do_meo'`** — tuyệt đối không trộn hay fallback với 7 môn học thuật.
 - **Chất lượng câu hỏi & đáp án**:
   - Đủ các trường `{ id, subjectId, grade, difficulty, question, options, correctAnswer, explanation }`.
-  - Đúng 4 phương án phân biệt, hợp lý; **cấm** dùng phương án phụ thuộc vị trí như `"Cả A và C đều đúng"` / `"Both A and C"` (vì phương án được xáo trộn).
+  - Đúng 4 phương án phân biệt, cùng phạm trù ngữ pháp/ngữ nghĩa và độ dài tương đương; **cấm** mọi phương án phụ thuộc vị trí như `"Cả A và C đều đúng"`, `"Tất cả các đáp án trên"`, `"Các ý trên đều đúng"`, `"Không có ý nào ở trên"` (vì `challenges.ts` xáo trộn thứ tự `options`).
+  - Với môn ngôn ngữ & xã hội (đặc biệt là `tieng_viet`), **cấm** sinh câu hỏi bằng cách ghép chuỗi khuôn mẫu cơ học (`"<Tên> đang <hoạt động> ở <nơi chốn>"`) dùng lại giữa các lớp; câu hỏi phải đúng phân phối chương trình GDPT 2018 của từng lớp 1–9.
   - Phân bổ đều `correctAnswer` giữa `0, 1, 2, 3` (~25% mỗi vị trí) trong file nguồn; không nhân bản câu mẫu, không để comment giữ chỗ.
   - Dữ liệu từng lớp/độ khó phải tách file nạp động (lazy-load qua `import()` / `import.meta.glob`) để không làm nặng gói JS chính.
