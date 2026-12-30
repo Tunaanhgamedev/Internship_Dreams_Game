@@ -26,7 +26,7 @@ function buildGrade3Questions(): readonly Question[] {
     ['Trong câu "Trẻ em như búp trên cành.", trẻ em được so sánh với hình ảnh nào?', 'Búp trên cành', ['Cành cây già', 'Rễ cây sâu', 'Thân cây gỗ'], 'Bác Hồ so sánh trẻ em non nớt, tràn đầy sức sống với "búp trên cành".'],
     ['Trong câu "Con sông quê em uốn lượn tựa dải lụa đào dưới nắng chiều.", từ nào là từ so sánh?', 'tựa', ['uốn lượn', 'quê em', 'dưới'], 'Từ "tựa" (tựa như) là từ chỉ quan hệ so sánh giữa hai hình ảnh.'],
     ['Trong câu "Đôi mắt chú mèo con tròn xoe giống hệt hai hòn bi ve trong suốt.", từ ngữ so sánh là:', 'giống hệt', ['tròn xoe', 'trong suốt', 'đôi mắt'], 'Cụm từ "giống hệt" đóng vai trò từ so sánh nối hai sự vật.'],
-    ['Câu nào dưới đây KHÔNG sử dụng biện pháp so sánh?', 'Đàn bướm vàng rậpờn bay lượn quanh luống cải đang nở hoa.', ['Cánh bướm mỏng manh như những cánh hoa biết bay.', 'Dòng thác đổ trắng xóa tựa mái tóc dài của núi rừng.', 'Sương sớm đọng trên cỏ long lanh như những hạt ngọc.'], 'Câu về đàn bướm vàng chỉ miêu tả trực tiếp hoạt động bay lượn, không có vế đối chiếu so sánh.'],
+    ['Câu nào dưới đây KHÔNG sử dụng biện pháp so sánh?', 'Đàn bướm vàng rập rờn bay lượn quanh luống cải đang nở hoa.', ['Cánh bướm mỏng manh như những cánh hoa biết bay.', 'Dòng thác đổ trắng xóa tựa mái tóc dài của núi rừng.', 'Sương sớm đọng trên cỏ long lanh như những hạt ngọc.'], 'Câu về đàn bướm vàng chỉ miêu tả trực tiếp hoạt động bay lượn, không có vế đối chiếu so sánh.'],
     ['Trong câu "Thân dừa bạc phếch tháng năm / Quả dừa – đàn lợn con nằm trên cao.", dấu câu nào thay thế cho từ so sánh?', 'Dấu gạch ngang (–)', ['Dấu phẩy (,)', 'Dấu chấm (.)', 'Dấu chấm hỏi (?)'], 'Dấu gạch ngang giữa "Quả dừa" và "đàn lợn con" thay cho từ so sánh "như / là".'],
     ['Trong câu "Quê hương là chùm khế ngọt.", từ nào giữ vai trò từ so sánh?', 'là', ['chùm', 'ngọt', 'hương'], 'Từ "là" nối hai vế so sánh "Quê hương" và "chùm khế ngọt".'],
     ['Trong câu "Tiếng suối trong như tiếng hát xa.", tác giả đã so sánh cái gì với cái gì?', 'Tiếng suối với tiếng hát xa', ['Dòng suối với dải lụa trắng', 'Khe đá với nốt nhạc trầm', 'Nước suối với mặt gương trong'], 'Hai âm thanh "tiếng suối" và "tiếng hát xa" được đặt cạnh nhau qua từ "như".'],
@@ -52,7 +52,7 @@ function buildGrade3Questions(): readonly Question[] {
     ['Trong câu "Chú chuồn chuồn nước khoác chiếc áo đỏ tươi dạo chơi trên mặt hồ.", hành động nào của người được gắn cho chuồn chuồn?', 'khoác áo, dạo chơi', ['mặt hồ, đỏ tươi', 'chiếc áo, trên', 'nước, mặt hồ'], '"Khoác áo" và "dạo chơi" là từ ngữ chỉ hoạt động của con người dùng để tả chuồn chuồn.'],
     ['Trong câu "Dòng sông uốn mình ôm ấp lấy xóm làng xanh mát.", sự vật nào được nhân hóa?', 'Dòng sông', ['Xóm làng', 'Bến đò', 'Đám mây'], 'Dòng sông được gắn hành động tình cảm của con người là "ôm ấp" lấy xóm làng.'],
     ['Trong câu "Anh đèn bàn thức khuya cùng em ôn bài mỗi tối.", đồ vật nào được nhân hóa?', 'Chiếc đèn bàn', ['Quyển vở', 'Chiếc ghế', 'Cửa sổ'], 'Đèn bàn được gọi bằng "anh" và có hoạt động "thức khuya cùng em".'],
-    ['Câu nào dưới đây KHÔNG sử dụng biện pháp nhân hóa?', 'Chiếc đồng hồ báo thức đặt trên bàn học màu xanh da trời.', ['Bác đồng hồ cần mẫn nhắc nhở mọi người làm việc đúng giờ.', 'Chị chổi rơm chăm chỉ quét sạch lá khô góc sân mỗi chiều.', 'Ông trăng tròn mỉm cười nhìn các em nhỏ rước đèn Trung thu.'], 'Câu đầu chỉ miêu tả vị trí và màu sắc thực tế của chiếc đồng hồ, không nhân hóa.'],
+    ['Câu nào dưới đây KHÔNG sử dụng biện pháp nhân hóa?', 'Chiếc đồng hồ báo thức đặt trên bàn học màu xanh da trời.', ['Bác đồng hồ cần mẫn nhắc nhở mọi người làm việc đúng giờ.', 'Chị chổi rơm chăm chỉ quét sạch lá khô góc sân mỗi chiều.', 'Ông trăng tròn mỉm cười nhìn các em nhỏ rước đèn Trung thu.'], 'Câu tả chiếc đồng hồ màu xanh da trời trên bàn học chỉ nêu vị trí và màu sắc thực tế, không nhân hóa.'],
     ['Trong hai dòng thơ "Trâu ơi ta bảo trâu này / Trâu ra ngoài ruộng trâu cày với ta.", con trâu được nhân hóa bằng cách nào?', 'Trò chuyện, tâm tình trực tiếp với trâu như với người bạn', ['Đem so sánh trâu với chiếc máy cày lớn', 'Miêu tả màu da đen bóng của con trâu', 'Đếm số bước chân của trâu trên đồng ruộng'], 'Cách gọi "Trâu ơi" và xưng "ta – trâu" thể hiện sự trò chuyện thân mật như với người.'],
     ['Trong câu "Hàng phượng vĩ mặc áo hoa đỏ thắm tiễn học trò nghỉ hè.", những từ ngữ nào thể hiện phép nhân hóa?', 'mặc áo, tiễn', ['hoa đỏ, học trò', 'hàng phượng, nghỉ hè', 'đỏ thắm, mùa hè'], '"Mặc áo" và "tiễn" là hành động, tình cảm của con người được dùng cho hàng phượng.'],
     ['Trong câu "Nàng mây trắng thướt tha dạo bước ngang sườn núi.", từ gọi mây như gọi người là:', 'nàng', ['trắng', 'ngang', 'sườn núi'], 'Từ "nàng" là từ gọi người được dùng để nhân hóa đám mây trắng.'],
@@ -72,7 +72,7 @@ function buildGrade3Questions(): readonly Question[] {
     // 3. Phân biệt 4 kiểu câu: câu kể, câu hỏi, câu cảm, câu khiến (24 câu)
     ['Câu dùng để kể, tả hoặc giới thiệu về sự vật, sự việc được gọi là câu gì?', 'Câu kể', ['Câu hỏi', 'Câu cảm', 'Câu khiến'], 'Câu kể dùng để kể sự việc, miêu tả đặc điểm hoặc nêu nhận định, thường kết thúc bằng dấu chấm.'],
     ['Câu dùng để bộc lộ cảm xúc (vui mừng, thán phục, ngạc nhiên, xót thương...) được gọi là câu gì?', 'Câu cảm', ['Câu kể', 'Câu hỏi', 'Câu khiến'], 'Câu cảm dùng để bộc lộ trực tiếp cảm xúc của người nói, cuối câu thường có dấu chấm than (!).'],
-    ['Câu dùng để nêu yêu cầu, đề nghị, mong muốn hoặc khuyên bảo người khác làm một việc gì đó là câu gì?', 'Câu khiến (câu cầu khiến)', ['Câu kể', 'Câu hỏi', 'Câu cảm'], 'Câu khiến nêu yêu cầu, đề nghị, lời khuyên (thường có các từ: hãy, đừng, chớ, nên, phải... hoặc nhé, đi, nào).'],
+    ['Câu dùng để nêu yêu cầu, đề nghị, mong muốn hoặc khuyên bảo người khác làm một việc gì đó là câu gì?', 'Câu khiến', ['Câu kể', 'Câu hỏi', 'Câu cảm'], 'Câu khiến (câu cầu khiến) nêu yêu cầu, đề nghị, lời khuyên (thường có các từ: hãy, đừng, chớ, nên, phải... hoặc nhé, đi, nào).'],
     ['Câu "Đảo Trường Sa quanh năm rực nắng và lộng gió biển khơi." thuộc kiểu câu nào?', 'Câu kể', ['Câu cảm', 'Câu khiến', 'Câu hỏi'], 'Câu miêu tả đặc điểm thiên nhiên đảo Trường Sa và kết thúc bằng dấu chấm là câu kể.'],
     ['Câu "Chà, mô hình chiếc cầu treo của nhóm cậu vững chãi thật đấy!" thuộc kiểu câu nào?', 'Câu cảm', ['Câu khiến', 'Câu hỏi', 'Câu kể'], 'Câu có từ cảm thán "Chà", "thật đấy!" và dấu chấm than bộc lộ sự khen ngợi, thán phục.'],
     ['Câu "Các em đừng vứt vỏ chai nhựa xuống dòng suối nhé!" thuộc kiểu câu nào?', 'Câu khiến', ['Câu cảm', 'Câu kể', 'Câu hỏi'], 'Câu có từ cầu khiến "đừng... nhé!" nêu lời nhắc nhở bảo vệ dòng suối.'],
@@ -444,7 +444,7 @@ function buildGrade3Questions(): readonly Question[] {
     ],
     [
       'Từ nào dưới đây trái nghĩa với từ "bình yên"?',
-      'bão tố (hiểm nguy, hỗn loạn)',
+      'bão tố',
       ['thanh bình', 'yên ả', 'êm đềm'],
       '"Thanh bình, yên ả, êm đềm" đều cùng nghĩa với "bình yên"; còn "bão tố / hiểm nguy" mang nghĩa đối lập.'
     ],
@@ -528,7 +528,7 @@ function buildGrade3Questions(): readonly Question[] {
     ],
     [
       'Cặp từ nào dưới đây gồm hai từ trái nghĩa xuất hiện trong câu thành ngữ "Thức khuya dậy sớm"?',
-      'thức – dậy không đối nhau; cặp trái nghĩa về thời điểm là "khuya – sớm"',
+      'khuya – sớm',
       ['thức – sớm', 'khuya – dậy', 'thức – khuya'],
       '"Khuya" (đêm muộn) và "sớm" (sáng tinh mơ) là cặp từ chỉ hai thời điểm đối lập gợi sự tảo tần vất vả.'
     ]

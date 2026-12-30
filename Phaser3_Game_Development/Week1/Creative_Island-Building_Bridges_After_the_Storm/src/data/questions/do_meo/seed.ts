@@ -25,7 +25,7 @@ const doMeoData: SubjectCurriculumData = {
         title: 'Mẹo đếm thông minh lớp 1',
         description: 'Cẩn thận kẻo bị lừa khi đếm số lượng!',
         questions: [
-          ['Trên cây có 5 con chim, bác thợ săn bắn "đoàng" một phát (không trúng con nào). Hỏi trên cây còn mấy con chim?', ['0 con (vì nghe tiếng súng bay hết)', '5 con', '4 con', '1 con'], 0, 'Nghe tiếng súng nổ, tất cả 5 con chim đều giật mình bay mất!'],
+          ['Trên cây có 5 con chim, bác thợ săn bắn "đoàng" một phát (không trúng con nào). Hỏi trên cây còn mấy con chim?', ['0 con', '5 con', '4 con', '1 con'], 0, 'Nghe tiếng súng nổ, tất cả 5 con chim đều giật mình bay mất!'],
           ['Một đàn vịt có 1 con đi trước, 1 con đi giữa và 1 con đi sau. Đàn vịt có ít nhất mấy con?', ['3 con', '5 con', '4 con', '6 con'], 0, 'Chỉ cần 3 con xếp hàng dọc là có đủ: 1 trước, 1 giữa, 1 sau.']
         ]
       },
@@ -51,7 +51,7 @@ const doMeoData: SubjectCurriculumData = {
         title: 'Đố mẹo so sánh bất ngờ',
         description: 'Đọc thật kĩ từng chữ trong câu hỏi.',
         questions: [
-          ['1 kg bông và 1 kg sắt, cái nào nặng hơn?', ['Nặng bằng nhau (đều là 1 kg)', '1 kg sắt nặng hơn', '1 kg bông nặng hơn', 'Không cân được'], 0, 'Cả hai đều có khối lượng đúng 1 kg nên nặng bằng nhau!'],
+          ['1 kg bông và 1 kg sắt, cái nào nặng hơn?', ['Hai thứ nặng bằng nhau', '1 kg sắt nặng hơn', '1 kg bông nặng hơn', 'Không thể so sánh được'], 0, 'Cả hai đều có khối lượng đúng 1 kg nên nặng bằng nhau!'],
           ["Cái gì luôn đi lên mà không bao giờ đi xuống?",["Quả bóng bay","Tuổi tác của con người","Cầu thang máy","Mực nước sông"],1,"Mỗi năm tuổi của chúng ta chỉ tăng lên chứ không bao giờ giảm xuống."]
         ]
       }
@@ -63,16 +63,16 @@ const doMeoData: SubjectCurriculumData = {
         title: 'Đố mẹo chữ cái & thời gian',
         description: 'Những câu đố vui rèn sự nhanh trí.',
         questions: [
-          ["Tháng nào trong năm có 28 ngày?",["Không có tháng nào","Chỉ riêng tháng 2","Chỉ tháng 1","Tất cả 12 tháng (tháng nào cũng có ít nhất 28 ngày)"],3,"Tháng 2 có 28 (hoặc 29) ngày, còn các tháng khác có 30–31 ngày nên tháng nào cũng có ngày 28!"],
-          ["Cái gì có răng mà không bao giờ cắn ai?",["Con mèo","Con chó","Con cá sấu","Cái lược (hoặc cái cưa)"],3,"Cái lược có rất nhiều răng lược dùng để chải tóc."]
+          ["Tháng nào trong năm có 28 ngày?",["Không có tháng nào","Chỉ riêng tháng 2","Chỉ riêng tháng 1","Cả 12 tháng trong năm"],3,"Tháng 2 có 28 (hoặc 29) ngày, còn các tháng khác có 30–31 ngày nên tháng nào cũng có ngày 28!"],
+          ["Cái gì có răng mà không bao giờ cắn ai?",["Con mèo","Con chó","Con cá sấu","Cái lược"],3,"Cái lược có rất nhiều răng lược dùng để chải tóc."]
         ]
       },
       {
         title: 'Đố vui đồ dùng hàng ngày',
         description: 'Nhìn sự vật dưới góc độ hài hước.',
         questions: [
-          ['Cái gì càng kéo càng ngắn?', ['Cuộn chỉ đang may (hoặc sợi dây đang bị cắt dần)', 'Sợi dây thun mới', 'Cái thước gỗ', 'Cây cầu đá'], 0, 'Càng kéo dùng dần hoặc cắt ngắn thì cuộn chỉ càng ngắn lại.'],
-          ['Cái gì có mắt mà không nhìn thấy gì?', ['Quả dứa (hoặc cây kim khâu)', 'Con cú mèo', 'Cái kính lúp', 'Bóng đèn'], 0, 'Quả dứa có nhiều "mắt dứa", kim khâu có "lỗ/mắt kim" nhưng không nhìn thấy.']
+          ['Cái gì càng kéo càng ngắn?', ['Cuộn chỉ đang may', 'Sợi dây thun mới', 'Cái thước kẻ gỗ', 'Cây cầu bằng đá'], 0, 'Càng kéo chỉ ra để may hoặc cắt dùng dần thì phần cuộn chỉ còn lại càng ngắn đi.'],
+          ['Cái gì có mắt mà không nhìn thấy gì?', ['Quả dứa chín', 'Con cú mèo', 'Chiếc kính cận', 'Ống nhòm xa'], 0, 'Quả dứa có nhiều "mắt dứa" quanh vỏ nhưng không dùng để nhìn.']
         ]
       }
     ],
@@ -155,8 +155,8 @@ const doMeoData: SubjectCurriculumData = {
         title: 'Suy luận bác sĩ & viên thuốc',
         description: 'Bẫy khoảng cách thời gian quen thuộc.',
         questions: [
-          ["Bác sĩ kê cho bệnh nhân 3 viên thuốc, dặn cứ cách 30 phút uống 1 viên. Từ lúc uống viên đầu đến lúc uống xong viên cuối mất bao lâu?",["120 phút","90 phút","30 phút","60 phút (1 giờ)"],3,"Phút 0 uống viên 1, phút 30 uống viên 2, phút 60 uống viên 3 => chỉ mất 60 phút!"],
-          ["Một ngôi nhà có 4 bức tường đều hướng về phía Nam. Một con gấu đi ngang qua ngôi nhà đó. Con gấu có màu gì?",["Màu đen","Màu nâu","Màu trắng (gấu Bắc Cực)","Màu vàng"],2,"Chỉ có ngôi nhà đặt ngay tại điểm Cực Bắc thì cả 4 hướng tường đều quay về phía Nam → gấu Bắc Cực màu trắng."]
+          ["Bác sĩ kê cho bệnh nhân 3 viên thuốc, dặn cứ cách 30 phút uống 1 viên. Từ lúc uống viên đầu đến lúc uống xong viên cuối mất bao lâu?",["120 phút","90 phút","30 phút","60 phút"],3,"Phút 0 uống viên 1, phút 30 uống viên 2, phút 60 uống viên 3 => chỉ mất 60 phút!"],
+          ["Một ngôi nhà có 4 bức tường đều hướng về phía Nam. Một con gấu đi ngang qua ngôi nhà đó. Con gấu có màu gì?",["Màu đen","Màu nâu","Màu trắng","Màu xám"],2,"Chỉ có ngôi nhà đặt ngay tại điểm Cực Bắc thì cả 4 hướng tường đều quay về phía Nam → gấu Bắc Cực có lông màu trắng."]
         ]
       },
       {
@@ -183,7 +183,7 @@ const doMeoData: SubjectCurriculumData = {
         title: 'Đố mẹo vật lí đời sống',
         description: 'Dùng hiểu biết tự nhiên giải đố nhanh.',
         questions: [
-          ["Cái gì càng đánh lại càng sáng?",["Cái cốc thủy tinh","Cái đèn pin hoặc đôi giày da (đánh bóng)","Cục than đen","Tờ giấy trắng"],1,"Đánh bóng giày da càng đánh càng sáng bóng."],
+          ["Cái gì càng đánh lại càng sáng?",["Cái cốc thủy tinh","Đôi giày da đánh xi","Cục than củi đen","Tờ giấy vẽ trắng"],1,"Đánh xi giày da càng đánh mạnh tay bề mặt giày càng sáng bóng."],
           ["Một đoàn tàu điện chạy về hướng Bắc với tốc độ 60 km/h, gió thổi ngược về hướng Nam. Khói tàu bay về hướng nào?",["Hướng Bắc","Hướng Nam","Tàu điện không có khói","Hướng Đông"],2,"Tàu chạy bằng điện nên hoàn toàn không xả khói!"]
         ]
       }
@@ -268,15 +268,15 @@ const doMeoData: SubjectCurriculumData = {
         description: 'Vận dụng toán học giải câu đố nổi tiếng.',
         questions: [
           ["Một cây gậy và một quả bóng có tổng giá 110 nghìn đồng. Cây gậy đắt hơn quả bóng đúng 100 nghìn đồng. Quả bóng giá bao nhiêu?",["15 nghìn đồng","10 nghìn đồng","5 nghìn đồng","20 nghìn đồng"],2,"Nếu bóng là 5 nghìn thì gậy là 105 nghìn (hơn nhau 100 nghìn, tổng 110 nghìn). Nếu đoán 10 nghìn thì tổng sẽ là 120 nghìn!"],
-          ["Một con tàu thả thang dây xuống mặt biển. Thang có 10 bậc, mỗi bậc cách nhau 30 cm, bậc dưới cùng vừa chạm mặt nước. Khi thủy triều dâng lên 60 cm, có mấy bậc thang bị ngập?",["4 bậc","2 bậc","3 bậc","0 bậc (vẫn chỉ chạm bậc dưới cùng vì tàu nổi lên theo nước)"],3,"Con tàu nổi trên mặt biển nên nước dâng bao nhiêu thì tàu và thang dây cũng nâng lên bấy nhiêu!"]
+          ["Một con tàu thả thang dây xuống mặt biển. Thang có 10 bậc, mỗi bậc cách nhau 30 cm, bậc dưới cùng vừa chạm mặt nước. Khi thủy triều dâng lên 60 cm, có mấy bậc thang bị ngập?",["4 bậc","2 bậc","3 bậc","0 bậc"],3,"Con tàu nổi trên mặt biển nên nước dâng bao nhiêu thì tàu và thang dây cũng nâng lên bấy nhiêu!"]
         ]
       },
       {
         title: 'Mẹo hình học không gian lớp 5',
         description: 'Tưởng tượng hình lập phương sơn màu.',
         questions: [
-          ["Một khối lập phương lớn ghép từ 27 khối lập phương nhỏ (3×3×3), sơn đỏ toàn bộ mặt ngoài. Có bao nhiêu khối nhỏ KHÔNG bị dính sơn mặt nào?",["0 khối","1 khối (ở chính giữa tâm)","6 khối","8 khối"],1,"Chỉ duy nhất 1 khối lập phương nằm gọn bên trong lõi là không tiếp xúc mặt ngoài."],
-          ["Cũng khối lập phương 3×3×3 sơn đỏ mặt ngoài đó, có bao nhiêu khối nhỏ bị sơn đúng 3 mặt?",["6 khối","8 khối (ở 8 đỉnh)","12 khối","4 khối"],1,"Mỗi đỉnh của hình lập phương có 3 mặt ngoài giao nhau, và hình lập phương có đúng 8 đỉnh."]
+          ["Một khối lập phương lớn ghép từ 27 khối lập phương nhỏ (3×3×3), sơn đỏ toàn bộ mặt ngoài. Có bao nhiêu khối nhỏ KHÔNG bị dính sơn mặt nào?",["0 khối","1 khối","6 khối","8 khối"],1,"Chỉ duy nhất 1 khối lập phương nằm gọn bên trong lõi tâm là không tiếp xúc mặt ngoài."],
+          ["Cũng khối lập phương 3×3×3 sơn đỏ mặt ngoài đó, có bao nhiêu khối nhỏ bị sơn đúng 3 mặt?",["6 khối","8 khối","12 khối","4 khối"],1,"Mỗi đỉnh của hình lập phương có 3 mặt ngoài giao nhau, và hình lập phương có đúng 8 đỉnh."]
         ]
       }
     ]
@@ -314,7 +314,7 @@ const doMeoData: SubjectCurriculumData = {
         description: 'Mẹo toán học tư duy nhanh lớp 6.',
         questions: [
           ["Giữa các số 1 đến 100 có bao nhiêu lần chữ số 9 xuất hiện?",["19 lần","10 lần","20 lần","11 lần"],2,"Hàng đơn vị có 10 số (9,19,...,99) và hàng chục có 10 số (90,91,...,99) => tổng 20 chữ số 9."],
-          ["Một chiếc đồng hồ chết (không chạy) và một chiếc đồng hồ mỗi ngày chạy chậm 1 phút. Chiếc nào chỉ đúng giờ nhiều lần hơn trong 1 năm?",["Chiếc chạy chậm 1 phút","Chiếc đồng hồ chết (chỉ đúng giờ 2 lần mỗi ngày!)","Hai chiếc bằng nhau","Không chiếc nào đúng giờ"],1,"Đồng hồ chết đúng 2 lần/ngày (730 lần/năm), còn đồng hồ chậm 1 phút/ngày phải mất 720 ngày (2 năm) mới đúng lại 1 lần!"]
+          ["Một chiếc đồng hồ chết (không chạy) và một chiếc đồng hồ mỗi ngày chạy chậm 1 phút. Chiếc nào chỉ đúng giờ nhiều lần hơn trong 1 năm?",["Chiếc chạy chậm 1 phút","Chiếc đồng hồ đứng kim","Hai chiếc bằng nhau","Không chiếc nào đúng"],1,"Đồng hồ đứng kim đúng giờ 2 lần/ngày (730 lần/năm), còn đồng hồ chậm 1 phút/ngày phải mất 720 ngày mới đúng lại 1 lần!"]
         ]
       }
     ],
@@ -343,7 +343,7 @@ const doMeoData: SubjectCurriculumData = {
         title: 'Suy luận tỷ lệ & phần trăm mẹo',
         description: 'Tránh bẫy phần trăm dễ nhầm lẫn.',
         questions: [
-          ['Một món hàng tăng giá 10%, sau đó lại giảm giá 10% trên giá mới. Giá cuối cùng so với giá ban đầu thế nào?', ['Thấp hơn giá ban đầu (bằng 99% giá cũ)', 'Bằng đúng giá ban đầu', 'Cao hơn giá ban đầu', 'Giảm một nửa'], 0, '100% × 1,1 = 110%; giảm 10% của 110% là giảm 11% => còn 99%, thấp hơn ban đầu 1%.'],
+          ['Một món hàng tăng giá 10%, sau đó lại giảm giá 10% trên giá mới. Giá cuối cùng so với giá ban đầu thế nào?', ['Thấp hơn giá ban đầu', 'Bằng đúng giá ban đầu', 'Cao hơn giá ban đầu', 'Giảm đi đúng một nửa'], 0, '100% × 1,1 = 110%; giảm 10% của 110% là giảm 11% => còn 99%, thấp hơn ban đầu 1%.'],
           ["Một người mua chiếc xe giá 8 triệu, bán 9 triệu, rồi mua lại 10 triệu và bán 11 triệu. Cuối cùng người đó lời hay lỗ bao nhiêu?",["Hòa vốn","Lời 1 triệu","Lời 2 triệu","Lỗ 1 triệu"],2,"Tổng chi = 8 + 10 = 18 triệu; tổng thu = 9 + 11 = 20 triệu => lời 2 triệu."]
         ]
       },
@@ -361,7 +361,7 @@ const doMeoData: SubjectCurriculumData = {
         title: 'Chiến thuật trò chơi bốc sỏi (Nim cơ bản)',
         description: 'Tìm nước đi chắc thắng bằng tính bất biến.',
         questions: [
-          ["Có 10 viên sỏi. Hai người lần lượt bốc 1 hoặc 2 viên, ai bốc được viên cuối cùng sẽ thắng. Người đi trước nên bốc mấy viên ở lượt đầu để chắc chắn thắng?",["Không cần chiến thuật","2 viên","Bốc mấy cũng thua","1 viên (để lại 9 viên là bội của 3)"],3,"Mỗi cặp lượt có thể giữ tổng bốc là 3. Để lại bội của 3 (9 → 6 → 3 → 0) đảm bảo người đi trước luôn thắng!"],
+          ["Có 10 viên sỏi. Hai người lần lượt bốc 1 hoặc 2 viên, ai bốc được viên cuối cùng sẽ thắng. Người đi trước nên bốc mấy viên ở lượt đầu để chắc chắn thắng?",["Nhường đi sau","2 viên","Bốc ngẫu nhiên","1 viên"],3,"Mỗi cặp lượt có thể giữ tổng bốc là 3. Bốc 1 viên để lại bội của 3 (9 → 6 → 3 → 0) đảm bảo người đi trước luôn thắng!"],
           ["Có 6 chiếc cốc xếp thành hàng: 3 cốc đầy nước ở bên trái, 3 cốc rỗng ở bên phải. Chỉ được di chuyển ĐÚNG 1 chiếc cốc để cốc đầy và cốc rỗng xen kẽ nhau. Làm thế nào?",["Không thể làm được","Đổi chỗ 2 cốc cùng lúc","Đổ bỏ nước đi","Cầm cốc đầy thứ 2 rót hết nước sang cốc rỗng thứ 5 rồi đặt cốc số 2 về chỗ cũ"],3,"Rót nước từ cốc 2 sang cốc 5 chỉ chạm đúng 1 cốc mà tạo thành dãy: Đầy – Rỗng – Đầy – Rỗng – Đầy – Rỗng!"]
         ]
       },
@@ -379,7 +379,7 @@ const doMeoData: SubjectCurriculumData = {
         title: 'Nghịch lí sinh nhật & xác suất trực giác',
         description: 'Tư duy xác suất thông minh lớp 7.',
         questions: [
-          ['Tung một đồng xu cân đối 4 lần liên tiếp đều ra mặt Ngửa. Xác suất để lần tung thứ 5 ra mặt Ngửa là bao nhiêu?', ['50% (1/2)', '100%', '10%', '0%'], 0, 'Đồng xu không có trí nhớ; các lần tung hoàn toàn độc lập nên xác suất vẫn luôn là 1/2 (50%).'],
+          ['Tung một đồng xu cân đối 4 lần liên tiếp đều ra mặt Ngửa. Xác suất để lần tung thứ 5 ra mặt Ngửa là bao nhiêu?', ['50%', '100%', '25%', '0%'], 0, 'Đồng xu không có trí nhớ; các lần tung hoàn toàn độc lập nên xác suất vẫn luôn là 1/2 (50%).'],
           ["Một thùng có 100 chiếc bánh, 99% trọng lượng là nước (còn lại là bột khô). Để bốc hơi bớt nước sao cho nước còn chiếm 98% tổng trọng lượng. Lúc này thùng bánh nặng bao nhiêu kg (biết ban đầu 100 kg)?",["98 kg","99 kg","50 kg","90 kg"],2,"Phần bột khô không đổi = 1 kg. Khi nước chiếm 98%, 1 kg bột khô chiếm 2% => tổng trọng lượng mới = 1 : 0,02 = 50 kg!"]
         ]
       },
@@ -408,7 +408,7 @@ const doMeoData: SubjectCurriculumData = {
         description: 'Ứng dụng lũy thừa của 2 để cân mọi vật.',
         questions: [
           ["Chỉ dùng các quả cân đặt ở một đĩa cân, bộ 4 quả cân nào có thể cân được MỌI khối lượng nguyên từ 1 kg đến 15 kg?",["2 kg, 4 kg, 6 kg, 8 kg","1 kg, 2 kg, 3 kg, 4 kg","1 kg, 2 kg, 4 kg, 8 kg","1 kg, 3 kg, 5 kg, 7 kg"],2,"Các lũy thừa của 2 (1, 2, 4, 8) biểu diễn nhị phân mọi số từ 1 đến 15!"],
-          ["Một sợi dây vòng quanh đường Xích đạo Trái Đất được nới dài thêm đúng 2π mét (~6,28 m) rồi nâng đều lên khỏi mặt đất. Khe hở giữa dây và mặt đất cao bao nhiêu?",["Không nhấc lên được","0,001 mm","100 mét","Đúng 1 mét (bất kể bán kính Trái Đất lớn cỡ nào!)"],3,"Chu vi mới 2π(R + h) = 2πR + 2π => h = 1 m! Kết quả không hề phụ thuộc vào R."]
+          ["Một sợi dây vòng quanh đường Xích đạo Trái Đất được nới dài thêm đúng 2π mét (~6,28 m) rồi nâng đều lên khỏi mặt đất. Khe hở giữa dây và mặt đất cao bao nhiêu?",["Khoảng 0,01 mm","Khoảng 1 cm","Đúng 100 mét","Đúng 1 mét"],3,"Chu vi mới 2π(R + h) = 2πR + 2π => h = 1 m! Kết quả không hề phụ thuộc vào bán kính R của Trái Đất."]
         ]
       }
     ],
@@ -436,7 +436,7 @@ const doMeoData: SubjectCurriculumData = {
         description: 'Cập nhật xác suất khi có thêm thông tin mới.',
         questions: [
           ["Trong trò chơi 3 cánh cửa (1 cửa có giải thưởng, 2 cửa trống). Bạn chọn cửa 1. Người dẫn chương trình (biết rõ vị trí giải) mở cửa 3 thấy trống và hỏi bạn có muốn đổi sang cửa 2 không. Chiến thuật nào có xác suất thắng cao hơn?",["Đổi hay giữ đều 50–50","Giữ nguyên cửa 1 (xác suất thắng 2/3)","Đổi sang cửa 2 (xác suất thắng tăng từ 1/3 lên 2/3)","Không có giải thưởng"],2,"Ban đầu cửa 1 có xác suất 1/3, hai cửa kia cộng lại là 2/3. Khi mở cửa 3 trống, toàn bộ xác suất 2/3 dồn sang cửa 2!"],
-          ["Có 100 bóng đèn đang tắt (đánh số 1..100). 100 người lần lượt đi qua: người thứ k sẽ bật/tắt (đảo trạng thái) tất cả các đèn là bội của k. Cuối cùng có bao nhiêu đèn đang SÁNG?",["50 đèn","10 đèn (các số chính phương 1, 4, 9, ..., 100)","0 đèn","100 đèn"],1,"Đèn chỉ sáng khi bị gạt số lẻ lần, tức là số hiệu đèn có lẻ ước số — chỉ có các số chính phương (1² đến 10²) có lẻ ước!"]
+          ["Có 100 bóng đèn đang tắt (đánh số 1..100). 100 người lần lượt đi qua: người thứ k sẽ bật/tắt (đảo trạng thái) tất cả các đèn là bội của k. Cuối cùng có bao nhiêu đèn đang SÁNG?",["50 đèn","10 đèn","0 đèn","100 đèn"],1,"Đèn chỉ sáng khi bị gạt số lẻ lần, tức là số hiệu đèn có lẻ ước số — chỉ có 10 số chính phương (1² đến 10²) có lẻ ước!"]
         ]
       },
       {
@@ -481,7 +481,7 @@ const doMeoData: SubjectCurriculumData = {
         title: 'Bài toán 100 tù nhân / 5 hải tặc chia vàng',
         description: 'Tư duy chiến lược hợp lí trong lí thuyết trò chơi.',
         questions: [
-          ["3 tên cướp biển (xếp bậc 1 mạnh nhất → 3) chia 100 đồng vàng. Người bậc cao nhất đề xuất cách chia; nếu ≥ 50% (tính cả mình) đồng ý thì chia, ngược lại bị loại và người kế tiếp đề xuất. Tên cướp biển bậc 1 thông minh sẽ tự chia cho mình tối đa bao nhiêu đồng?",["50 đồng","99 đồng (cho người 2: 0 đồng, người 3: 1 đồng)","34 đồng","100 đồng"],1,"Nếu 1 bị loại, 2 sẽ lấy cả 100 và cho 3 đúng 0 đồng (vì 2 chiếm 50% phiếu). Nên 1 chỉ cần cho 3 đúng 1 đồng để mua phiếu ủng hộ và giữ 99 đồng!"],
+          ["3 tên cướp biển (xếp bậc 1 mạnh nhất → 3) chia 100 đồng vàng. Người bậc cao nhất đề xuất cách chia; nếu ≥ 50% (tính cả mình) đồng ý thì chia, ngược lại bị loại và người kế tiếp đề xuất. Tên cướp biển bậc 1 thông minh sẽ tự chia cho mình tối đa bao nhiêu đồng?",["50 đồng","99 đồng","34 đồng","100 đồng"],1,"Nếu 1 bị loại, 2 sẽ lấy cả 100 và cho 3 đúng 0 đồng (vì 2 chiếm 50% phiếu). Nên 1 chỉ cần cho 3 đúng 1 đồng để mua phiếu ủng hộ và giữ 99 đồng!"],
           ["Có 2 chiếc hộp giống nhau chứa tổng cộng 100 viên bi (50 trắng, 50 đen). Em được chia toàn bộ 100 viên vào 2 hộp tùy ý, rồi một người chọn ngẫu nhiên 1 hộp và rút 1 viên. Chia thế nào để xác suất rút trúng bi TRẮNG cao nhất?",["Mỗi hộp 25 trắng + 25 đen (50%)","Hộp 1 chỉ để 1 viên trắng; Hộp 2 để 49 trắng + 50 đen (xác suất ≈ 74,7%)","Hộp 1 toàn trắng, Hộp 2 toàn đen (50%)","Để cả 100 viên vào 1 hộp"],1,"P = 0,5 × 1 + 0,5 × (49/99) ≈ 0,7475 — gần 75% thay vì 50%!"]
         ]
       }
@@ -499,8 +499,8 @@ const doMeoData: SubjectCurriculumData = {
         title: 'Mật mã nhị phân & 1 000 chai nước',
         description: 'Ứng dụng trực tiếp logarit cơ số 2 trong tư duy giải quyết vấn đề.',
         questions: [
-          ['Có 1 000 chai nước, trong đó đúng 1 chai có giọt mực vô hình đổi màu giấy thử sau 1 giờ. Cần tối thiểu bao nhiêu mảnh giấy thử để xác định chính xác chai đó chỉ sau ĐÚNG 1 GIỜ?', ['10 mảnh giấy thử (vì 2¹⁰ = 1 024 ≥ 1 000)', '100 mảnh giấy thử', '500 mảnh giấy thử', '50 mảnh giấy thử'], 0, 'Đánh số mỗi chai bằng mã nhị phân 10 bit (0..999) và nhỏ giọt vào các mảnh giấy tương ứng bit 1 → tổ hợp mảnh đổi màu đọc ra đúng số chai!'],
-          ["Trên một hòn đảo có N người mắt xanh, nhưng không ai biết màu mắt mình và không có gương. Nếu ai suy luận chắc chắn mình mắt xanh thì đêm đó sẽ rời đảo. Một ngày có khách tới nói công khai: \"Trên đảo có ít nhất 1 người mắt xanh.\" Nếu thực tế có 3 người mắt xanh, họ sẽ rời đảo vào đêm thứ mấy?",["Đêm thứ 1","Đêm thứ 3 (cả 3 người cùng rời đi)","Không ai rời đi","Đêm thứ 2"],1,"Quy nạp: N=1 rời đêm 1; N=2 thấy 1 người không rời đêm 1 nên cả 2 rời đêm 2; tương tự N=3 cùng rời đêm 3!"]
+          ['Có 1 000 chai nước, trong đó đúng 1 chai có giọt mực vô hình đổi màu giấy thử sau 1 giờ. Cần tối thiểu bao nhiêu mảnh giấy thử để xác định chính xác chai đó chỉ sau ĐÚNG 1 GIỜ?', ['10 mảnh giấy thử', '100 mảnh giấy thử', '500 mảnh giấy thử', '50 mảnh giấy thử'], 0, 'Vì 2¹⁰ = 1 024 ≥ 1 000 nên đánh số mỗi chai bằng mã nhị phân 10 bit (0..999) và nhỏ giọt vào các mảnh giấy tương ứng bit 1 → tổ hợp mảnh đổi màu chỉ ra đúng số chai!'],
+          ["Trên một hòn đảo có N người mắt xanh, nhưng không ai biết màu mắt mình và không có gương. Nếu ai suy luận chắc chắn mình mắt xanh thì đêm đó sẽ rời đảo. Một ngày có khách tới nói công khai: \"Trên đảo có ít nhất 1 người mắt xanh.\" Nếu thực tế có 3 người mắt xanh, họ sẽ rời đảo vào đêm thứ mấy?",["Đêm thứ 1","Đêm thứ 3","Không ai rời đi","Đêm thứ 2"],1,"Quy nạp: N=1 rời đêm 1; N=2 thấy 1 người không rời đêm 1 nên cả 2 rời đêm 2; tương tự N=3 thì cả 3 cùng rời vào đêm thứ 3!"]
         ]
       }
     ]

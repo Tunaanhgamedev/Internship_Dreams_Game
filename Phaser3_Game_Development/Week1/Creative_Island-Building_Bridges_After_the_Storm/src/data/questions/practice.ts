@@ -55,7 +55,7 @@ export function practice(subjectId:SubjectId,grade:Grade|'all',difficulty:Diffic
         if(r===1)return make('“'+sentence+'” Cụm từ nào trả lời câu hỏi “Ở đâu”?','ở '+place,[person,action,'đang '+action],'Địa điểm được nêu sau từ “ở”.')
         const second=verbs[(a+b+g+3)%10]
         const before=b%2===0
-        return make('Ở '+place+', '+person+' '+action+(before?' trước khi ':' sau khi ')+second+'. Việc nào diễn ra trước?',before?action:second,[before?second:action,'Hai việc cùng lúc','Không có thông tin về thứ tự'],'Chú ý quan hệ thời gian mà “'+(before?'trước':'sau')+' khi” biểu thị.')
+        return make('Ở '+place+', '+person+' '+action+(before?' trước khi ':' sau khi ')+second+'. Việc nào diễn ra trước?',before?action:second,[before?second:action,...verbs],'Chú ý quan hệ thời gian mà “'+(before?'trước':'sau')+' khi” biểu thị.')
       }
       case 'tieng_anh':{
         const colour=adjectives[(a+g)%10],item=goods[b],next=goods[(b+g)%10]
@@ -67,7 +67,7 @@ export function practice(subjectId:SubjectId,grade:Grade|'all',difficulty:Diffic
         if(!r)return make(person+' has '+(colour==='orange'?'an ':'a ')+colour+' '+item+'. What colour is it?',colour,adjectives.slice(a%5).concat(adjectives),'Tính từ '+colour+' miêu tả màu của '+item+'.')
         if(r===1)return make(person+' puts the '+item+' under the '+colour+' '+next+'. What is on top?',next,[item,...goods.filter(v=>v!==item)],'Under nghĩa là ở dưới. Vật phía trên là '+next+'.')
         const third=goods[(b+g+1)%10===b?(b+2)%10:(b+g+1)%10]
-        return make(person+' packs the '+colour+' '+item+' after the '+next+' but before the '+third+'. What goes '+(a%2?'first':'last')+'?',a%2?next:third,[item,next,third,'All at once'],'Thứ tự là '+next+' → '+item+' → '+third+'.')
+        return make(person+' packs the '+colour+' '+item+' after the '+next+' but before the '+third+'. What goes '+(a%2?'first':'last')+'?',a%2?next:third,[item,next,third,...goods],'Thứ tự là '+next+' → '+item+' → '+third+'.')
       }
       case 'mi_thuat':{
         const unit=[shapes[a],shapes[(a+g)%10],shapes[(a+g+1)%10]]
