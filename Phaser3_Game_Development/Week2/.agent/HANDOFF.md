@@ -1,0 +1,18 @@
+# Bàn giao
+- **Updated** 2026-12-31T07:19:21Z
+- **Task** W2-004
+- **Status** IN_PROGRESS
+- **Objective** Hiệp Sĩ Ghép Chữ bằng Phaser 3 theo PDF trang 5–6, 22–23.
+- **Git** main@af7d6c205bc4
+- **Completed** Đã đọc yêu cầu và chọn thư viện 3D.
+- **Incomplete** Xây dựng và kiểm thử.
+- **Files** 03-Poly-Word-Quest/ và .agent/
+- **Symbols** index.html, words.js, world.js, game.js
+- **Commands** Git main, có Phaser 3.90 và Three.js.
+- **Verification** Git main, có Phaser 3.90 và Three.js.
+- **Blockers** Chưa đo trên thiết bị trường học.
+- **Attempts** Phaser 3.90 và Three.js cục bộ.
+- **Assumptions** Chơi ngoại tuyến, lưu theo trình duyệt.
+- **Unverified** Hiệu suất máy tính bảng thật.
+- **Remaining** Xây dựng và kiểm thử.
+- **Next** Soạn từ, câu và dựng thế giới.

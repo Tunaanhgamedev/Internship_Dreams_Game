@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xưởng Bánh Phân Số</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <div id="world"></div>
+      <header>
+        <button data-act="menu" aria-label="Menu" class="icon">☰</button>
+        <strong>Xưởng Bánh Phân Số</strong>
+        <button id="level" data-act="map"></button>
+        <span id="score"></span
+        ><button data-act="book" title="Sổ tay đầu bếp" aria-label="Sổ tay đầu bếp">📖</button>
+        <button data-act="settings" aria-label="Cài đặt">⚙</button>
+      </header>
+      <div id="guest"></div>
+      <section id="order">
+        <small id="who"></small>
+        <div id="question"></div>
+        <div id="sample"></div>
+      </section>
+      <div id="decor"></div>
+      <section id="flavors"></section>
+      <div id="meter"></div>
+      <div id="guide" role="status"></div>
+      <div id="tools">
+        <span>Chia bánh</span>
+        <div id="moulds"></div>
+        <button data-act="undo" aria-label="Hoàn tác" title="Hoàn tác">↶</button>
+        <button data-act="hint" class="hint">💡 Gợi ý</button>
+        <button data-act="deliver" class="primary">Giao bánh →</button>
+      </div>
+      <div id="notice" role="status"></div>
+      <dialog id="modal"><div id="panel"></div></dialog>
+    </main>
+    <script src="assets/phaser.min.js"></script>
+    <script src="rules.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+    <script src="menu.js"></script>
+  </body>
+</html>

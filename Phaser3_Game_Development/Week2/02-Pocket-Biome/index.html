@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Đảo Sinh Thái Tí Hon</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <div id="world"></div>
+      <div id="game"></div>
+      <header>
+        <button data-go="menu" aria-label="Menu">☰</button>
+        <button data-go="map" id="title"></button>
+        <section id="stats"></section>
+        <button data-go="book" id="bookBtn">📖 Bách khoa</button>
+        <button data-go="settings" aria-label="Cài đặt">⚙</button>
+      </header>
+      <aside id="mission"></aside>
+      <div id="alerts"></div>
+      <nav>
+        <button data-go="photo" title="Chụp ảnh đảo">📷</button>
+        <button data-go="web" id="web" title="Lưới thức ăn">🕸</button>
+        <button data-go="plus" title="Phóng to">＋</button>
+        <button data-go="minus" title="Thu nhỏ">−</button>
+        <button data-go="undo" id="undo" title="Tua lại một lượt">↶</button>
+      </nav>
+      <div id="rotation">
+        <button data-go="left" aria-label="Xoay trái">↶</button><span>Kéo để xoay</span
+        ><button data-go="right" aria-label="Xoay phải">↷</button>
+      </div>
+      <div id="toast" role="status"></div>
+      <footer>
+        <div id="kit">
+          <div id="tabs"></div>
+          <div id="tools"></div>
+        </div>
+        <div id="time">
+          <button data-go="next" class="go">Ngày tiếp ▶</button
+          ><button data-go="auto" id="auto">▷ Tự chạy</button>
+        </div>
+      </footer>
+      <div id="veil"></div>
+      <div id="panel" role="dialog" aria-modal="true" hidden></div>
+    </main>
+    <script src="assets/phaser.min.js"></script>
+    <script src="assets/three.js"></script>
+    <script src="assets/sky.js"></script>
+    <script src="ecology.js"></script>
+    <script src="world.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
