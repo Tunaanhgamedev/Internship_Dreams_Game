@@ -2,6 +2,23 @@ import { createServer } from 'vite'
 
 const MIN_UNIQUE = 100
 
+const VIET_TONED_VOWELS =
+  'àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ'
+const GLUED_VIET_RE = new RegExp(
+  `[a-zA-ZđĐ${VIET_TONED_VOWELS}]*[${VIET_TONED_VOWELS}][bcdfghklmnpqrstvwxzđ]+([aàáảãạăằắẳẵặâầấẩẫậeèéẻẽẹêềếểễệiìíỉĩịoòóỏõọôồốổỗộơờớởỡợuùúủũụưừứửữựyỳýỷỹỵ])[a-zA-ZđĐ${VIET_TONED_VOWELS}]*`,
+  'iu'
+)
+const ALLOWED_LOANWORD_RE =
+  /^(viète|côtang|côsin|rađiô|viđêô|ôxít|axít|ôzôn|êlectron|prôtôn|nơtron|hiđrô|cacbonic)$/i
+const META_OPTION_RE =
+  /^(cả\s+[abcd123]\s+và\s+[bcd234]|cả\s+hai\s+(đáp\s+án|phương\s+án|ý)|cả\s+ba\s+(đáp\s+án|phương\s+án|ý)|tất\s+cả\s+(các\s+)?(đáp\s+án|phương\s+án|ý|đều)|các\s+(ý|đáp\s+án|phương\s+án)\s+trên|không\s+có\s+(ý|đáp\s+án|phương\s+án)\s+nào|all\s+of\s+the\s+above|none\s+of\s+the\s+above|both\s+a\s+and\s+b|all\s+at\s+once|hai\s+việc\s+cùng\s+lúc|không\s+có\s+thông\s+tin\s+về\s+thứ\s+tự)/i
+const DRAFT_LEAK_RE =
+  /(chuẩn nguyên tác|không hiệp vần|sai vần với|\?\s*→|TODO|FIXME|chuyển thể\/trích đoạn)/i
+const MARKDOWN_ITALIC_RE = /\*[^\s*][^*]{1,80}[^\s*]\*/
+const POSITIONAL_EXPL_RE =
+  /\b(đáp án [ABCD1234]|phương án [ABCD1234]|ở câu [1234]\b|câu [1234] là\b)/i
+const WEIRD_SCRIPT_RE = /[\u0400-\u04FF\u4E00-\u9FFF]/
+
 async function main() {
   const server = await createServer({ logLevel: 'error' })
   try {
@@ -148,6 +165,32 @@ async function main() {
           q.correctAnswer >= q.options.length
         ) {
           schemaErrors.push(`[SCHEMA] Câu hỏi không hợp lệ id="${q.id}" trong môn "${subj.id}"`)
+        } else {
+          const allTexts = [q.question, ...q.options, q.explanation]
+          if (allTexts.some(t => DRAFT_LEAK_RE.test(t))) {
+            schemaErrors.push(`[DRAFT_LEAK] Lộ ghi chú nháp ở id="${q.id}"`)
+          }
+          if (allTexts.some(t => MARKDOWN_ITALIC_RE.test(t))) {
+            schemaErrors.push(`[MARKDOWN] Chứa ký tự Markdown thô *...* ở id="${q.id}"`)
+          }
+          if (allTexts.some(t => WEIRD_SCRIPT_RE.test(t))) {
+            schemaErrors.push(`[SCRIPT] Chứa ký tự bảng chữ cái lạ ở id="${q.id}"`)
+          }
+          for (const opt of q.options) {
+            if (META_OPTION_RE.test(String(opt).trim())) {
+              schemaErrors.push(`[META_OPT] Đáp án phụ thuộc vị trí/meta "${opt}" ở id="${q.id}"`)
+            }
+          }
+          if (POSITIONAL_EXPL_RE.test(q.explanation)) {
+            schemaErrors.push(`[POS_EXPL] Giải thích tham chiếu vị trí đáp án cố định ở id="${q.id}"`)
+          }
+          for (const t of allTexts) {
+            for (const tok of t.split(/[\s,.;:!?()"'“”‘’/\\[\]{}<>+=\-*×÷–—]+/)) {
+              if (tok.length >= 5 && GLUED_VIET_RE.test(tok) && !ALLOWED_LOANWORD_RE.test(tok)) {
+                schemaErrors.push(`[TYPO] Nghi vấn dính chữ chính tả "${tok}" ở id="${q.id}"`)
+              }
+            }
+          }
         }
 
         const norm = normalizeQuestionText(q.question ?? '')
