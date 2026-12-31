@@ -1,2 +1,3 @@
-import {practice} from '../../practice'
-export default practice('tieng_anh',7,'easy')
+import type { Question } from '../../types'
+const empty: Question[] = []
+export default empty
